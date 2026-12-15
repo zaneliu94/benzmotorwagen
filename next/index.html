@@ -46,10 +46,10 @@ main{margin:8px 8px 0;min-height:calc(100vh - 8px);min-height:calc(100svh - 8px)
 @media (min-width:801px) and (max-width:1366px) and (max-height:768px){:root{--w:calc(76vw - 16px)}}
 
 /* ---- the hint: a capsule floating under the car, until the car is first touched. It sits just below the lowest the car reaches at
-   any angle, or 24px above the window's bottom edge where that would fall outside. It comes and goes as the fog page's bar does:
+   any angle, or 48px above the window's bottom edge where that would fall outside. It comes and goes as the fog page's bar does:
    very slightly small, on that page's curves. ---- */
 body{position:relative}
-.hint{position:absolute;left:50%;top:min(calc(50vh + var(--w)*.2865 + 16px),calc(100vh - 60px));top:min(calc(50svh + var(--w)*.2865 + 16px),calc(100svh - 60px));margin:0;height:36px;box-sizing:border-box;padding:0 18px;display:flex;align-items:center;white-space:nowrap;border-radius:999px;background:rgba(0,0,0,.06);color:rgba(0,0,0,.56);font-size:14px;line-height:1.3;letter-spacing:-.01em;pointer-events:none;-webkit-user-select:none;user-select:none;
+.hint{position:absolute;left:50%;top:min(calc(50vh + var(--w)*.2865 + 16px),calc(100vh - 84px));top:min(calc(50svh + var(--w)*.2865 + 16px),calc(100svh - 84px));margin:0;height:36px;box-sizing:border-box;padding:0 18px;display:flex;align-items:center;white-space:nowrap;border-radius:999px;background:rgba(0,0,0,.06);color:rgba(0,0,0,.56);font-size:14px;line-height:1.3;letter-spacing:-.01em;pointer-events:none;-webkit-user-select:none;user-select:none;
   translate:-50% 0;opacity:0;scale:.98;transition:opacity .285s cubic-bezier(.4,0,.8,.7) .02s,scale .38s cubic-bezier(.4,0,.6,1)}
 .hint.in{opacity:1;scale:1;transition:opacity .36s cubic-bezier(.3,0,.3,1),scale .5s cubic-bezier(.2,.8,.2,1)}
 .hint.gone{opacity:0;scale:.98;transition:opacity .285s cubic-bezier(.4,0,.8,.7) .02s,scale .38s cubic-bezier(.4,0,.6,1)}
