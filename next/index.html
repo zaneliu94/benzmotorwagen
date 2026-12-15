@@ -182,8 +182,8 @@ footer a{color:var(--quiet)}
   // step, which lagged, and moved in whole pictures, so it stopped dead.) ----
   var ticking = false, last = 0, acc = 0;
   var follow = 0.16;                               // the share of the way left that is covered each sixtieth of a second: 0.16 for the arrow keys, 0.05 for a car let go while moving
-  var COAST = 320, DECEL = 0.0004, vel = 0, coast = false;
-  // A car let go while moving loses speed in proportion to its speed while it is fast (to a third every 320 ms) and at a steady 400
+  var COAST = 320, DECEL = 0.0005, vel = 0, coast = false;
+  // A car let go while moving loses speed in proportion to its speed while it is fast (to a third every 320 ms) and at a steady 500
   // degrees a second each second once it is slow, so it stops in a finite time. With one picture a degree, a stop that creeps (speed
   // falling in proportion all the way down) shows its last pictures a third of a second apart, which reads as stutter.
   function step() {
