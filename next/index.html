@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="The Benz Patent-Motorwagen, modelled piece by piece. Drag to turn it through 360 degrees.">
 <meta name="theme-color" content="#ffffff">
-<link rel="preload" as="image" href="f/s/353.webp" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="f/s/27.webp" type="image/webp" fetchpriority="high">
 <link rel="apple-touch-icon" sizes="180x180" href="resources/favicons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="resources/favicons/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="resources/favicons/favicon-16x16.png">
@@ -30,7 +30,7 @@ main{margin:8px 8px 0;min-height:calc(100vh - 8px);min-height:calc(100svh - 8px)
 
 /* ---- the car ---- */
 .stage{position:relative;width:var(--w);height:calc(var(--w)*.75);margin:0 auto;margin-top:max(calc(-24px - (100vw - 16px)*.049 - var(--w)*.0615),calc(50vh - var(--w)*.318 - 36px - (100vw - 16px)*.049));margin-top:max(calc(-24px - (100vw - 16px)*.049 - var(--w)*.0615),calc(50svh - var(--w)*.318 - 36px - (100vw - 16px)*.049));overflow:hidden;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;outline:0;
-  background:url(data:image/webp;base64,UklGRhoCAABXRUJQVlA4IA4CAABQDQCdASpgAEQAPxGGtFUsKaSjJn1bAYAiCWUADotWQyxWCenCaEJ0AXN4zRoUOB4UEudTdWlfDyKdrm0Q8lEkYytxwSfpR8/tghw8hIQ2/OsxC9gq/4vwaJRIx+4tNhPX+b0jOUfDEuXEjoNlVUhnIWAwAP7ywmbdWi1bU/BCucp6Evr0aYGXsfrm77qAcU3Eeu8XB1hEz02tQPCOTdzUcT9nJyyXA5hdOGFVUNfMdldHhyBWrCsNtGV4hUNnQEmpdNVZ/CsTDkXSdh+6AxOJWVHVXaVIh0722l22GfEbeReUO1PSSPG72KwKOp5eQG7DNkTgnvQixBC0B8PQ4yDNxSUI+q0pw39Bd6AfEY9oI88/G6sxYgX+ounsIIK1fkqWeZZJJnUyrlkQXq8k8gSrPFCArU+o3Q+aJmiwOUn2Vf1qQAJj6HJp62+ygNkX9huKKRrkuBF3erZUlxwdznoolxJ1Zr9UBKIN2qqWLvdDL8wxTAIrFDxpnGaMgRiypYlnbJYI6qCBIBKNsRmcBqVZ5JxlS/02Jy/sgf/zFVs39vWg/EAqhRmhBJF5BHpTGT0sG9UvzQk2Z5qLosOlCj12pgeCDJsID/vkMDqujL6U26BCPPJJFqYg6+CQnPj1Ey6NmMLtUaB1jfvTsIFuWn32AuMKJy/9fb/ngtX0oLePfv0Cr51Xq/jwhHMgAAAA) no-repeat 60.0% 20.0%/84.375% 79.1667%}
+  background:url(data:image/webp;base64,UklGRnQBAABXRUJQVlA4IGgBAACQCgCdASpgAEQAPxGCtlasKCSjpXmZ6YAiCWUACBvoEatHwUUxD1IuQ0fVCxgiDVCoHvvh7QcqzAY71EcAlkw5yCi+VP0HOVWoc2vVOBUu4zjHNqjHO+1LXHUjAVAA/vH3iUSDewYds9hgo2wNPdWzc3JaBC7UuYBbqvNM7bhL4ygW+FZxmKEx0QfA5V4VXtPbPmtZV4UkJN04qixMgKqK47bQSttfK+/1rrs0RerX+6hLLNfEEot4YIvCBItQm/itDNVW/RGxT+bj4Mrl2pnWW9LwSbVUxlLn7k+GPs1/M0OFYPtFrAskW8DXIZNzJ59l5ihPxlOwpTvyTYbUKQLuDXGPzoC6ykAPalJ/LRFWvgfGIpHPu2aNlfTsmnRroq7Y7XZx7wpjZsSwiN6/A4IsNZWPXrRRKnf0+HSk+LNhWEeLMxZDDuYdQ/gAl5+yJFWO6wU041Tm503otN0MGivbQJ4tSwyAAAA=) no-repeat 60.0% 20.0%/84.375% 79.1667%}
 .stage.held{cursor:grabbing}
 /* The pictures lie one over another in the box the car occupies, and only the one for the present angle is visible: the same way the
    page has always shown them, so the turn is as smooth as it was. (Nothing else may be styled on the two states: it makes pictures flicker.) */
@@ -45,9 +45,14 @@ main{margin:8px 8px 0;min-height:calc(100vh - 8px);min-height:calc(100svh - 8px)
 @media (min-width:415px) and (max-width:736px){:root{--w:calc(76vw - 16px)}}
 @media (min-width:801px) and (max-width:1366px) and (max-height:768px){:root{--w:calc(76vw - 16px)}}
 
-/* ---- the hint along the bottom, until the car is first touched ---- */
-.hint{position:fixed;left:0;right:0;bottom:0;margin:0;padding:1em 0;text-align:center;background:#9b9b9b;color:#fff;font-size:11.84px;line-height:1.36;font-weight:300;letter-spacing:.02em;transition:opacity .3s,visibility 0s .3s}
-.hint.gone{opacity:0;visibility:hidden}
+/* ---- the hint: a capsule floating under the car, until the car is first touched. It sits just below the lowest the car reaches at
+   any angle, or 24px above the window's bottom edge where that would fall outside. It comes and goes as the fog page's bar does:
+   very slightly small, on that page's curves. ---- */
+body{position:relative}
+.hint{position:absolute;left:50%;top:min(calc(50vh + var(--w)*.2865 + 16px),calc(100vh - 60px));top:min(calc(50svh + var(--w)*.2865 + 16px),calc(100svh - 60px));margin:0;height:36px;box-sizing:border-box;padding:0 18px;display:flex;align-items:center;white-space:nowrap;border-radius:999px;background:rgba(0,0,0,.06);color:rgba(0,0,0,.56);font-size:14px;line-height:1.3;letter-spacing:-.01em;pointer-events:none;-webkit-user-select:none;user-select:none;
+  translate:-50% 0;opacity:0;scale:.98;transition:opacity .285s cubic-bezier(.4,0,.8,.7) .02s,scale .38s cubic-bezier(.4,0,.6,1)}
+.hint.in{opacity:1;scale:1;transition:opacity .36s cubic-bezier(.3,0,.3,1),scale .5s cubic-bezier(.2,.8,.2,1)}
+.hint.gone{opacity:0;scale:.98;transition:opacity .285s cubic-bezier(.4,0,.8,.7) .02s,scale .38s cubic-bezier(.4,0,.6,1)}
 
 /* ---- footer: zaneliu.com's ---- */
 footer{margin-top:54px;padding:0 140px;background:#f2f2f2;color:var(--quiet);font-size:11.7px;line-height:16.38px;letter-spacing:-.351px;overflow:hidden}
@@ -62,7 +67,7 @@ footer a{color:var(--quiet)}
 @media (max-width:1100px){footer{padding:0 35px}}
 @media (max-width:800px){footer{margin-top:0;padding:0 40px;background:none}
   .f-zl{margin-top:calc(42.6px + 1.1%)}.f-nav{margin-top:calc(4.6px + 1.1%)}.f-line{margin-top:calc(71.2px + 1.1%)}.f-copy{padding-bottom:calc(72.2px - 3.3%)}}
-@media (prefers-reduced-motion:reduce){.hint{transition:none}}
+@media (prefers-reduced-motion:reduce){.hint,.hint.in,.hint.gone{transition:none}}
 </style>
 </head>
 <body>
@@ -97,9 +102,9 @@ footer a{color:var(--quiet)}
   // everything else, so it is sharp by the time the car stops.
   var N = 360, BOXW = 0.84375;                      // the share of the stage's width the pictures' box takes
   var SIZES = [["s",675],["m",972],["l",1296],["x",1620]];                           // [folder, picture width], smallest first
-  var START = 352, REST = 74;                      // the opening turn, as before: from position 352 round to 74
-  var OPEN = [352,352,352,352,351,351,351,350,350,349,348,348,347,346,345,344,343,342,340,339,338,336,335,333,331,329,328,326,323,321,319,317,315,312,310,307,304,302,299,296,293,290,287,284,281,278,275,272,269,266,263,260,257,253,250,247,244,241,238,235,232,228,225,222,219,216,214,211,208,205,202,199,197,194,191,189,186,184,181,179,176,174,172,169,167,165,163,161,159,156,154,152,150,149,147,145,143,141,139,138,136,134,133,131,129,128,126,125,123,122,121,119,118,117,115,114,113,112,110,109,108,107,106,105,104,103,102,101,100,99,98,97,96,96,95,94,93,92,92,91,90,89,89,88,87,87,86,86,85,85,84,83,83,82,82,82,81,81,80,80,80,79,79,78,78,78,77,77,77,77,76,76,76,76,76,75,75,75,75,75,75,75,74,74,74,74,74,74,74,74,74,74];                           // that turn, sixtieth of a second by sixtieth: it eases away, turns, and eases to rest
-  var HEAD = 18, TAIL = 73;            // its slow start and slow end, where detail shows: those pictures come at the working size
+  var START = 26, REST = 74;                       // the opening turn: the last 48 degrees into the resting view
+  var OPEN = [26,26,26,26,27,27,27,27,28,28,29,29,30,31,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,58,59,60,60,61,62,62,63,64,64,65,65,66,66,67,67,67,68,68,69,69,69,70,70,70,71,71,71,71,72,72,72,72,72,73,73,73,73,73,73,73,73,74,74,74,74,74,74,74,74,74,74,74,74];                           // that turn, sixtieth of a second by sixtieth: it eases away, turns, and eases to rest
+  var HEAD = 96, TAIL = 96;            // its slow start and slow end, where detail shows: those pictures come at the working size
   var stage = document.getElementById('stage'), box = document.getElementById('car'), hint = document.getElementById('hint');
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var pic = function (pos) { return ((Math.round(pos) % N) + N) % N + 1; };      // which picture (1 to 360) a position shows
@@ -172,10 +177,12 @@ footer a{color:var(--quiet)}
     if (rest !== work) ask(first, n, rest, true); ask(first, n, work, true); sweep = 0; pump();
   }
 
-  // ---- turning. Sixty times a second the car moves a tenth of the way to where it is headed, as before; but where the old page
-  // moved in whole pictures, and so ran its last ten at a steady pace and stopped dead, this one slows all the way down to rest. ----
+  // ---- turning. Under the hand the car follows the hand exactly, with nothing in between. Let go while it is moving, it carries on
+  // at the speed it had and slows steadily to rest, as a scrolled page does. (The old page chased the hand at a tenth of the way per
+  // step, which lagged, and moved in whole pictures, so it stopped dead.) ----
   var ticking = false, last = 0, acc = 0;
-  function step() { if (cur === end) return false; cur += (end - cur) * 0.1; if (Math.abs(end - cur) < 0.04) cur = end; return true; }
+  var follow = 0.16;                               // the share of the way left that is covered each sixtieth of a second: 0.16 for the arrow keys, 0.05 for a car let go while moving
+  function step() { if (cur === end) return false; cur += (end - cur) * follow; if (Math.abs(end - cur) < 0.04) cur = end; return true; }
   function tick(t) {
     acc += Math.min(100, t - last); last = t;
     var moved = false; while (acc >= 1000 / 60) { acc -= 1000 / 60; if (step()) moved = true; }
@@ -186,7 +193,7 @@ footer a{color:var(--quiet)}
 
   // ---- the opening turn ----
   // It starts as soon as its first few pictures are in and the rest are arriving fast enough to stay ahead of it (a fraction of a
-  // second on a fast connection; 4 s at most), and its pictures arrive in the order it shows them. It moves on the fog page's arriving curve, cubic-bezier(.3,0,.3,1), over 3.2 s: a gentle start and a long, soft settle. If a picture it needs has not come, it waits
+  // second on a fast connection; 4 s at most), and its pictures arrive in the order it shows them. It moves on the fog page's arriving curve, cubic-bezier(.3,0,.3,1), over 1.6 s: a gentle start and a long, soft settle. It is slow enough that every picture in it is seen, so all of them come at the working size. If a picture it needs has not come, it waits
   // for it where it is (a wait at the slow start is not seen) and does not skip; after 1.5 s of waiting in all it goes on regardless.
   var started = still, opening = !still, oi = 0, olast = 0, oacc = 0, waited = 0;
   function open(t) {
@@ -195,7 +202,7 @@ footer a{color:var(--quiet)}
       var got = 0, seen = {}, all = 0, el = performance.now() - t0;
       for (var i = 0; i < OPEN.length; i++) { var n = pic(OPEN[i]); if (seen[n]) continue; seen[n] = 1; all++; if (best(n)) got++; }
       for (i = 0; i < 16; i++) if (!best(pic(OPEN[i]))) got = -1e9;
-      if (got + got / el * 2600 < all && el < 4000) return requestAnimationFrame(open);
+      if (got + got / el * 1400 < all && el < 4000) return requestAnimationFrame(open);
       started = true; olast = t;
     }
     var dt = Math.min(100, t - olast); olast = t; oacc += dt;
@@ -204,28 +211,35 @@ footer a{color:var(--quiet)}
       oacc -= 1000 / 60; cur = OPEN[oi++];
     }
     end = REST; draw();
-    if (oi < OPEN.length) requestAnimationFrame(open); else { cur = end = REST; opening = false; draw(); land(); pump(); }
+    if (oi < OPEN.length) requestAnimationFrame(open); else { cur = end = REST; opening = false; draw(); land(); pump(); hint.classList.add('in'); }
   }
 
   // ---- hand and keys ----
-  var held = false, sx = 0, st = 0, pid = null;
+  var held = false, sx = 0, pid = null, trail = [];
+  var TURN = 1.5, COAST = 320;                     // a drag across the whole stage is a turn and a half; a released car's speed falls to a third every 320 ms
   function touched() { hint.classList.add('gone'); started = true; if (opening) { opening = false; end = cur; pump(); } }
   stage.addEventListener('pointerdown', function (e) {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
-    held = true; pid = e.pointerId; sx = e.clientX; st = 0; stage.classList.add('held'); touched();
+    held = true; pid = e.pointerId; sx = e.clientX; stage.classList.add('held'); touched(); end = cur; trail = [[performance.now(), cur]];
     try { stage.setPointerCapture(pid); } catch (x) {}
   });
   stage.addEventListener('pointermove', function (e) {
     if (!held || e.pointerId !== pid) return;
-    var now = performance.now(); if (now - st < 10) return;
-    var d = e.clientX - sx, k = (N - 1) * 7 * d / stage.clientWidth;             // a drag across the whole car is seven turns, as before
-    end = cur + (d > 0 ? Math.ceil(k) : Math.floor(k)); st = now; sx = e.clientX; run();
+    cur += N * TURN * (e.clientX - sx) / stage.clientWidth; end = cur; sx = e.clientX;
+    var now = performance.now(); trail.push([now, cur]); while (trail.length > 2 && now - trail[0][0] > 90) trail.shift();
+    draw(); land();
   });
-  function up(e) { if (e.pointerId !== pid) return; held = false; stage.classList.remove('held'); }
+  function up(e) {
+    if (e.pointerId !== pid) return; held = false; stage.classList.remove('held');
+    var now = performance.now(), a = trail[0], z = trail[trail.length - 1], v = 0;                 // degrees a millisecond, over the last 90 ms of the hand
+    if (trail.length > 1 && now - z[0] < 60 && z[0] > a[0]) v = (z[1] - a[1]) / (z[0] - a[0]);       // a hand that stopped before letting go leaves the car where it is
+    v = Math.max(-2.4, Math.min(2.4, v));
+    follow = 1 - Math.exp(-1000 / 60 / COAST); end = Math.round(cur + v * COAST); run();              // where that speed, slowing so, comes to rest
+  }
   stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
   stage.addEventListener('keydown', function (e) {
     var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
-    e.preventDefault(); touched(); end += d * (e.shiftKey ? 30 : 8); run();
+    e.preventDefault(); touched(); follow = 0.16; end = Math.round(end) + d * (e.shiftKey ? 30 : 8); run();
   });
   addEventListener('scroll', function () { if ((window.scrollY || 0) > 60) hint.classList.add('gone'); }, { passive: true });      // on the way to the footer the hint is in the way
   stage.addEventListener('contextmenu', function (e) { e.preventDefault(); });
@@ -256,11 +270,11 @@ footer a{color:var(--quiet)}
   // ---- go ----
   size();
   ask(first, pic(cur), 0); ask(first, pic(cur), work);
-  if (!still) OPEN.forEach(function (pos, i) { ask(first, pic(pos), i < HEAD || i >= OPEN.length - TAIL ? work : 0); if (i === 11 && rest !== work) ask(first, pic(REST), rest); });   // the picture it comes to rest on is fetched early in its resting size, so nothing sharpens after it stops
+  if (!still) OPEN.forEach(function (pos, i) { ask(first, pic(pos), work); if (i === 11 && rest !== work) ask(first, pic(REST), rest); });   // the picture it comes to rest on is fetched early in its resting size, so nothing sharpens after it stops
   if (rest !== work) ask(first, pic(REST), rest);
   [24, 12, 6, 3, 1].forEach(function (s) { for (var k = 0; k < N; k += s) ask(spread, around(pic(REST), k), 0); });
   pump();
-  if (!still) requestAnimationFrame(open);
+  if (!still) requestAnimationFrame(open); else hint.classList.add('in');
   if ('ResizeObserver' in window) new ResizeObserver(function () { var w = work; size(); if (work !== w) sweep = 0; draw(); landed = 0; land(); pump(); }).observe(stage);
 })();
 </script>
