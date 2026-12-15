@@ -29,7 +29,7 @@ main{margin:8px 8px 0;min-height:calc(100vh - 8px);min-height:calc(100lvh - 8px)
 @media (hover:hover){.return:hover{color:#333}.mark:hover{background:#000}}
 
 /* ---- the car ---- */
-.stage{position:relative;width:var(--w);height:calc(var(--w)*.75);margin:0 0 0 calc((100% - var(--w))/2);margin-top:max(calc(-24px - (100vw - 16px)*.049 - var(--w)*.0615),calc(50vh - var(--w)*.336 - 36px - (100vw - 16px)*.049));margin-top:max(calc(-24px - (100vw - 16px)*.049 - var(--w)*.0615),calc(50lvh - var(--w)*.336 - 36px - (100vw - 16px)*.049));overflow:hidden;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;outline:0;
+.stage{position:relative;width:var(--w);height:calc(var(--w)*.75);margin:0 0 0 calc((100% - var(--w))/2);margin-top:max(calc(-24px - (100vw - 16px)*.049 - var(--w)*.0615),calc(50vh - var(--w)*.336 - 36px - (100vw - 16px)*.049));margin-top:max(calc(-24px - (100vw - 16px)*.049 - var(--w)*.0615),calc(var(--c,50lvh) - var(--w)*.336 - 36px - (100vw - 16px)*.049));overflow:hidden;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;outline:0;
   background:url(__LQIP__) no-repeat __BGX__% __BGY__%/__BGW__% __BGH__%}
 .stage.held{cursor:grabbing}
 /* The pictures lie one over another in the box the car occupies, and only the one for the present angle is visible: the same way the
@@ -39,8 +39,7 @@ main{margin:8px 8px 0;min-height:calc(100vh - 8px);min-height:calc(100lvh - 8px)
 .box img.on{visibility:visible}
 .stage:focus-visible{outline:2px solid rgba(0,0,0,.2);outline-offset:-2px}
 
-/* The car 's visual mass (the centre of its silhouette, averaged over the pictures it rests among) sits at the middle of the whole display's height (the height with the browser's bars drawn back, not the space left
-   beside them), wherever that keeps its tallest angle inside the window. It is as wide as the window. A phone on its side (415 to 736 wide) gets it only as
+/* The car 's visual mass (the centre of its silhouette, averaged over the pictures it rests among) sits at the middle of the page's visible area (--c, worked out by the script in the head; half the large viewport without it), wherever that keeps its tallest angle inside the window. It is as wide as the window. A phone on its side (415 to 736 wide) gets it only as
    wide as its short height will hold, where it used to get three quarters of the width whatever its height, which made it small on
    an upright folding phone of that width. Short laptop windows keep three quarters of the width, as before. */
 :root{--w:calc(100vw - 16px)}
@@ -56,7 +55,7 @@ html,body{overflow-x:hidden;overflow-x:clip}
    any angle, or 32px above the window's bottom edge where that would fall outside. It comes and goes as the fog page's bar does:
    very slightly small, on that page's curves. ---- */
 body{position:relative}
-.hint{position:absolute;left:50%;top:min(calc(50vh + var(--w)*.2685 + 16px),calc(100vh - 76px));top:min(calc(50lvh + var(--w)*.2685 + 16px),calc(100svh - 76px));margin:0;height:36px;box-sizing:border-box;padding:0 18px;display:flex;align-items:center;white-space:nowrap;border-radius:999px;background:rgba(0,0,0,.06);color:rgba(0,0,0,.56);font-size:14px;line-height:1.3;letter-spacing:-.01em;pointer-events:none;-webkit-user-select:none;user-select:none;
+.hint{position:absolute;left:50%;top:min(calc(50vh + var(--w)*.2685 + 16px),calc(100vh - 76px));top:min(calc(var(--c,50lvh) + var(--w)*.2685 + 16px),calc(100svh - 76px));margin:0;height:36px;box-sizing:border-box;padding:0 18px;display:flex;align-items:center;white-space:nowrap;border-radius:999px;background:rgba(0,0,0,.06);color:rgba(0,0,0,.56);font-size:14px;line-height:1.3;letter-spacing:-.01em;pointer-events:none;-webkit-user-select:none;user-select:none;
   translate:-50% 0;opacity:0;scale:.98;transition:opacity .285s cubic-bezier(.4,0,.8,.7) .02s,scale .38s cubic-bezier(.4,0,.6,1)}
 .hint.in{opacity:1;scale:1;transition:opacity .36s cubic-bezier(.3,0,.3,1),scale .5s cubic-bezier(.2,.8,.2,1)}
 .hint.gone{opacity:0;scale:.98;transition:opacity .285s cubic-bezier(.4,0,.8,.7) .02s,scale .38s cubic-bezier(.4,0,.6,1)}
@@ -76,6 +75,31 @@ footer a{color:var(--quiet)}
   .f-zl{margin-top:calc(42.6px + 1.1%)}.f-nav{margin-top:calc(4.6px + 1.1%)}.f-line{margin-top:calc(71.2px + 1.1%)}.f-copy{padding-bottom:calc(72.2px - 3.3%)}}
 @media (prefers-reduced-motion:reduce){.hint,.hint.in,.hint.gone{transition:none}}
 </style>
+<script>
+/* Where the middle of the page's visible area is, which no CSS unit gives on every phone (measured on the owner's folding phone, 15 Dec:
+   closed, Safari's bar floats over the page, which shows from the display's top to its bottom, 678 high, while the units say 580 or 619;
+   open, its bars are above the page, which shows for 819, while the large unit says 905). The subject is centred on this. Worked out
+   once as the page starts and again only when the window's width changes, never when Safari's bars slide away on a scroll, so the
+   subject does not shift under the hand.
+     - a desktop, or any window the browser's own frame does not eat into: half the window's height;
+     - the viewport reaches the display's bottom edge (the bottom safe area is not zero): the page shows for the viewport's height: half of that;
+     - the viewport stops short of the display's bottom and is narrower than the display (that phone, closed): the page shows for the whole display: half of it;
+     - anything else: left to the style sheet (half the large viewport), as before. */
+(function () {
+  var root = document.documentElement, lastW = -1;
+  function centre() {
+    if (innerWidth === lastW) return; lastW = innerWidth;
+    var i = innerHeight, o = window.outerHeight || 0, c = 0, sab = 0;
+    try { var d = document.createElement('div'); d.style.cssText = 'position:absolute;visibility:hidden;padding-bottom:env(safe-area-inset-bottom,0px)'; root.appendChild(d); sab = parseFloat(getComputedStyle(d).paddingBottom) || 0; root.removeChild(d); } catch (e) {}
+    var touch = (navigator.maxTouchPoints || 0) > 0;
+    if (!touch || !o || o <= i) c = i / 2;
+    else if (sab > 0) c = i / 2;
+    else if (innerWidth < (window.outerWidth || 0)) c = o / 2;
+    if (c > 0) root.style.setProperty('--c', c + 'px'); else root.style.removeProperty('--c');
+  }
+  centre(); addEventListener('resize', centre); addEventListener('orientationchange', function () { lastW = -1; setTimeout(centre, 60); setTimeout(function () { lastW = -1; centre(); }, 400); });
+})();
+</script>
 </head>
 <body>
 <main>
