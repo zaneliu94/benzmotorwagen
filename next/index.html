@@ -17,19 +17,19 @@
 :root{--sans:-apple-system,BlinkMacSystemFont,"Open Sans",sans-serif;--serif:ui-serif,"New York",Georgia,serif;--quiet:rgba(0,0,0,.38)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;background:#fff;color:#333;font-family:var(--sans);font-size:16px;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#fff;color:#333;font-family:var(--sans);font-size:16px}
 a{color:var(--quiet);text-decoration:none}
 main{margin:8px 8px 0;min-height:calc(100vh - 8px);min-height:calc(100svh - 8px)}      /* the footer starts below the first screen, which stays as it was */
 
 /* ---- top: Return on the left, the mark on the right (placed as before) ---- */
-.top{display:flex;justify-content:space-between;align-items:flex-start;padding:4.9% 9.5% 4px}
-.return{font-size:18px;font-weight:200;letter-spacing:.36px;line-height:24px;color:#999}
-.return span{font-weight:600;padding-right:11px}
+.top{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-start;padding:4.9% 9.5% 4px}
+.return{display:inline-flex;align-items:center;gap:11px;font-size:18px;font-weight:300;letter-spacing:.36px;line-height:24px;color:#999}
+.return svg{width:11px;height:11px;flex:none;overflow:visible}
 .mark{display:block;width:1.52em;height:1.52em;background:rgb(171,212,170);-webkit-mask:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAQAAABIkb+zAAAEDElEQVR42u2aP4wVRRzHPzOzxxHFPMDIISRAAgk2GhqMjZLQaIIFVibSEBNCo+EqNYZIAppQUVBBY6GVUQkFhAYSQ6OBQmODhkBBPP4dHGf4c+a93RmLR/F4b+e9/e3O7vPO+W4ul7zs7sznN9+Z3+zMQFRUVFRUVFRUVFRU1CKVwqAE97sC92QF35Vfsiv8/FJpgQNswqJ7oqE8//t/UznR08xymLRAyZN8xmosquc9Ds1jvuKRBOEaLug1y/JcOPrCsJKF3OctUyOf71HCA1KcqB/4ZdHMFeon4LjH2r6SHYo5rKTIhIQkKIARlT0IkMiK1OjF3Yl1oNgvIQC7mAEUjslm2zTBYrGiQpW331gMl2ijK7SDkgUg4YVgHdmhucl0wXCoMC2VME1L1AKaBfbyDnYA22L4iBnMf302s5nbWGxfBk1xnIRCeaCbiW/j+t5iccyxRpaJjdD9y/ieqYH4Wwx/8kkl9zcgAxzF0RmYv6S02VEw/kFbQFr9naSkufb5snD1xwSg0KziKo6sr/oZjl9YLsgpYwEwwNdPo/1soRmPeA0Eg/EYAAzwfk71u79MC+wzFgCNYoN38Dwn/rJuGEBhgDO59rHMsklknzEAGODjnMGzC7RHaJ/GATTwKg/Jcu3zbYnqNwqgMEzys2fwvM6LpSZlCljFnSYADHAk1/0pGW+L3d8wgAHepOPJvcdK2WeUhR7IllVG5d4WVzz2+Y3nS3/PDQOYZ20oAAOc9OTeBV4vaZ/GAAzwnjf3fg7SFZxmARSK9cx4cu9PJMLc2ziAAU557DPP1gr2aQTAAPu9uXdf6dGnIQANvMK8J/f+WLn6NQMoDBNc9Ezd/mJdgAWRWgEMcNA7+uwOEP9aATTwBv94cu+JSoNnUYCXywMoNCv43ZN7r9AKtJZaG0ACHPdM3dq8FcQ+NQIY4F2cxz5HglW/JgCFYoobWM+yyWSl3NsAgAG+C7RsUgSgxa1cgL/LARjgw9zBs4PjQED71AKggS3MeXLvWfGyScMACoPhgif33mVjUPsEB+juzH7qzb0fBLZPcAADbOeJxz7fBMq9MgAlA3iOX3Nyr326bFLHVvhwgHWyHZqMQ2wj7Yuzw7HAfu6TkAkQHApX8LQEQ3aaC7eBYhen0QMPOBRPuMREzwagK1T4Ms7zBWro3QpHiz8GDnsAZFymLbHQ3YGGrHr9MHLU8lmoxJXw0pCzKvINuwzDYxo8rDD8qI0utdlNxW9azf/rtAoRYKxKKo7Zg33A1Xa3B0AF3s1Ugt3iACdWEjrik7nDlDJR6NQoQJuO8KRSzvim2NbTnN0mdRVQHJp5ZkZk4m7v2yKaJqpn/hZ93y1wfKz+jrx0ohgVFRUVFRUVFRUVFVVG/wKndTlWInaXDQAAAABJRU5ErkJggg==) center/contain no-repeat;mask:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAQAAABIkb+zAAAEDElEQVR42u2aP4wVRRzHPzOzxxHFPMDIISRAAgk2GhqMjZLQaIIFVibSEBNCo+EqNYZIAppQUVBBY6GVUQkFhAYSQ6OBQmODhkBBPP4dHGf4c+a93RmLR/F4b+e9/e3O7vPO+W4ul7zs7sznN9+Z3+zMQFRUVFRUVFRUVFRU1CKVwqAE97sC92QF35Vfsiv8/FJpgQNswqJ7oqE8//t/UznR08xymLRAyZN8xmosquc9Ds1jvuKRBOEaLug1y/JcOPrCsJKF3OctUyOf71HCA1KcqB/4ZdHMFeon4LjH2r6SHYo5rKTIhIQkKIARlT0IkMiK1OjF3Yl1oNgvIQC7mAEUjslm2zTBYrGiQpW331gMl2ijK7SDkgUg4YVgHdmhucl0wXCoMC2VME1L1AKaBfbyDnYA22L4iBnMf302s5nbWGxfBk1xnIRCeaCbiW/j+t5iccyxRpaJjdD9y/ieqYH4Wwx/8kkl9zcgAxzF0RmYv6S02VEw/kFbQFr9naSkufb5snD1xwSg0KziKo6sr/oZjl9YLsgpYwEwwNdPo/1soRmPeA0Eg/EYAAzwfk71u79MC+wzFgCNYoN38Dwn/rJuGEBhgDO59rHMsklknzEAGODjnMGzC7RHaJ/GATTwKg/Jcu3zbYnqNwqgMEzys2fwvM6LpSZlCljFnSYADHAk1/0pGW+L3d8wgAHepOPJvcdK2WeUhR7IllVG5d4WVzz2+Y3nS3/PDQOYZ20oAAOc9OTeBV4vaZ/GAAzwnjf3fg7SFZxmARSK9cx4cu9PJMLc2ziAAU557DPP1gr2aQTAAPu9uXdf6dGnIQANvMK8J/f+WLn6NQMoDBNc9Ezd/mJdgAWRWgEMcNA7+uwOEP9aATTwBv94cu+JSoNnUYCXywMoNCv43ZN7r9AKtJZaG0ACHPdM3dq8FcQ+NQIY4F2cxz5HglW/JgCFYoobWM+yyWSl3NsAgAG+C7RsUgSgxa1cgL/LARjgw9zBs4PjQED71AKggS3MeXLvWfGyScMACoPhgif33mVjUPsEB+juzH7qzb0fBLZPcAADbOeJxz7fBMq9MgAlA3iOX3Nyr326bFLHVvhwgHWyHZqMQ2wj7Yuzw7HAfu6TkAkQHApX8LQEQ3aaC7eBYhen0QMPOBRPuMREzwagK1T4Ms7zBWro3QpHiz8GDnsAZFymLbHQ3YGGrHr9MHLU8lmoxJXw0pCzKvINuwzDYxo8rDD8qI0utdlNxW9azf/rtAoRYKxKKo7Zg33A1Xa3B0AF3s1Ugt3iACdWEjrik7nDlDJR6NQoQJuO8KRSzvim2NbTnN0mdRVQHJp5ZkZk4m7v2yKaJqpn/hZ93y1wfKz+jrx0ohgVFRUVFRUVFRUVFVVG/wKndTlWInaXDQAAAABJRU5ErkJggg==) center/contain no-repeat}
 @media (hover:hover){.return:hover{color:#333}.mark:hover{background:#000}}
 
 /* ---- the car ---- */
-.stage{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;outline:0;
+.stage{position:relative;width:var(--w);height:calc(var(--w)*.75);margin:0 auto;margin-top:max(calc(-24px - (100vw - 16px)*.049 - var(--w)*.0615),calc(50vh - var(--w)*.318 - 36px - (100vw - 16px)*.049));margin-top:max(calc(-24px - (100vw - 16px)*.049 - var(--w)*.0615),calc(50svh - var(--w)*.318 - 36px - (100vw - 16px)*.049));overflow:hidden;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;outline:0;
   background:url(data:image/webp;base64,UklGRhoCAABXRUJQVlA4IA4CAABQDQCdASpgAEQAPxGGtFUsKaSjJn1bAYAiCWUADotWQyxWCenCaEJ0AXN4zRoUOB4UEudTdWlfDyKdrm0Q8lEkYytxwSfpR8/tghw8hIQ2/OsxC9gq/4vwaJRIx+4tNhPX+b0jOUfDEuXEjoNlVUhnIWAwAP7ywmbdWi1bU/BCucp6Evr0aYGXsfrm77qAcU3Eeu8XB1hEz02tQPCOTdzUcT9nJyyXA5hdOGFVUNfMdldHhyBWrCsNtGV4hUNnQEmpdNVZ/CsTDkXSdh+6AxOJWVHVXaVIh0722l22GfEbeReUO1PSSPG72KwKOp5eQG7DNkTgnvQixBC0B8PQ4yDNxSUI+q0pw39Bd6AfEY9oI88/G6sxYgX+ounsIIK1fkqWeZZJJnUyrlkQXq8k8gSrPFCArU+o3Q+aJmiwOUn2Vf1qQAJj6HJp62+ygNkX9huKKRrkuBF3erZUlxwdznoolxJ1Zr9UBKIN2qqWLvdDL8wxTAIrFDxpnGaMgRiypYlnbJYI6qCBIBKNsRmcBqVZ5JxlS/02Jy/sgf/zFVs39vWg/EAqhRmhBJF5BHpTGT0sG9UvzQk2Z5qLosOlCj12pgeCDJsID/vkMDqujL6U26BCPPJJFqYg6+CQnPj1Ey6NmMLtUaB1jfvTsIFuWn32AuMKJy/9fb/ngtX0oLePfv0Cr51Xq/jwhHMgAAAA) no-repeat 60.0% 20.0%/84.375% 79.1667%}
 .stage.held{cursor:grabbing}
 /* The pictures lie one over another in the box the car occupies, and only the one for the present angle is visible: the same way the
@@ -39,12 +39,11 @@ main{margin:8px 8px 0;min-height:calc(100vh - 8px);min-height:calc(100svh - 8px)
 .box img.on{visibility:visible}
 .stage:focus-visible{outline:2px solid rgba(0,0,0,.2);outline-offset:-2px}
 
-/* the same room around the car as before, at the same window sizes */
-@media (max-width:320px){.top{margin-bottom:36%}}
-@media (min-width:321px) and (max-width:414px){.top{margin-bottom:40%}}
-@media (min-width:415px) and (max-width:736px){.stage{width:auto;margin:0 12vw}}
-@media (min-width:737px) and (max-width:768px){.top{margin-bottom:22%}}
-@media (min-width:801px) and (max-width:1366px) and (max-height:768px){.stage{width:auto;margin:0 12vw}}
+/* The car sits at the middle of the window's height (its own middle, which is a little above the middle of its pictures), wherever
+   that keeps its tallest angle inside the window (its tall part is in the middle, clear of the top row's two ends); it is the size it always was, a little smaller at the same window sizes as before. */
+:root{--w:calc(100vw - 16px)}
+@media (min-width:415px) and (max-width:736px){:root{--w:calc(76vw - 16px)}}
+@media (min-width:801px) and (max-width:1366px) and (max-height:768px){:root{--w:calc(76vw - 16px)}}
 
 /* ---- the hint along the bottom, until the car is first touched ---- */
 .hint{position:fixed;left:0;right:0;bottom:0;margin:0;padding:1em 0;text-align:center;background:#9b9b9b;color:#fff;font-size:11.84px;line-height:1.36;font-weight:300;letter-spacing:.02em;transition:opacity .3s,visibility 0s .3s}
@@ -58,7 +57,8 @@ footer a{color:var(--quiet)}
 .f-line{margin:calc(67.3px + 2.03%) 0 0}
 .f-line em{font-family:var(--serif);font-style:italic}
 .f-copy{margin:.6px 0 0;padding-bottom:calc(48.7px - 1.87%);line-height:32.12px;font-weight:100;letter-spacing:-.0176px}
-@media (hover:hover){footer a:hover{color:#000}.f-zl a:hover{color:rgba(125,193,111,.64)}}
+@media (hover:hover){footer a:hover{color:#000}}
+.f-nav i{font-style:normal;transition:color .28s ease-out}
 @media (max-width:1100px){footer{padding:0 35px}}
 @media (max-width:800px){footer{margin-top:0;padding:0 40px;background:none}
   .f-zl{margin-top:calc(42.6px + 1.1%)}.f-nav{margin-top:calc(4.6px + 1.1%)}.f-line{margin-top:calc(71.2px + 1.1%)}.f-copy{padding-bottom:calc(72.2px - 3.3%)}}
@@ -68,7 +68,7 @@ footer a{color:var(--quiet)}
 <body>
 <main>
   <div class="top">
-    <a class="return" href="https://www.zaneliu.com/benzmotorwagen"><span>✕</span>Return</a>
+    <a class="return" href="https://www.zaneliu.com/benzmotorwagen"><svg viewBox="0 0 11 11" aria-hidden="true"><path d="M1 1l9 9M10 1l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Return</a>
     <a class="mark" href="https://www.zaneliu.com/" aria-label="Zane Liu"></a>
   </div>
   <div class="stage" id="stage" tabindex="0" role="img" aria-label="The Benz Patent-Motorwagen. Drag, or use the arrow keys, to turn it through 360 degrees.">
@@ -77,8 +77,8 @@ footer a{color:var(--quiet)}
 </main>
 <p class="hint" id="hint">Click or tap to rotate</p>
 <footer>
-  <p class="f-zl"><a href="https://www.zaneliu.com/welcome">ZL</a></p>
-  <p class="f-nav"><a href="https://www.zaneliu.com/work">Work</a><a href="https://www.zaneliu.com/about">About</a><a href="https://www.zaneliu.com/timeline">Timeline</a><a href="https://www.zaneliu.com/archive">Archive</a><a href="https://www.zaneliu.com/contact">Say Hello</a></p>
+  <p class="f-zl"><a id="zl" href="https://www.zaneliu.com/welcome">ZL</a></p>
+  <p class="f-nav"><a href="https://www.zaneliu.com/work">Work</a><a href="https://www.zaneliu.com/about">About</a><a href="https://www.zaneliu.com/timeline">Timeline</a><a href="https://www.zaneliu.com/archive">Archive</a><a id="hello" href="https://www.zaneliu.com/contact">Say <i>H</i><i>e</i><i>l</i><i>l</i><i>o</i></a></p>
   <p class="f-line">For the infinite wonders of the universe, <a href="https://stevejobsarchive.com/exhibits/stay-hungry-stay-foolish"><em>be curious</em></a><em>.</em></p>
   <p class="f-copy">Copyright © <span id="year">2026</span> Zane Liu.</p>
 </footer>
@@ -90,7 +90,7 @@ footer a{color:var(--quiet)}
   // The car is 360 pictures, one for each degree, each kept in four sizes (see work/encode.py). What is shown is never less than today's
   // page showed: every angle, at the size this screen needs. What makes it quick is the order things arrive in:
   //   1. the first picture, at once (a tiny copy of it is in this file, so the car is on screen before anything has been fetched);
-  //   2. the opening turn's pictures, at the working size;
+  //   2. the opening turn's pictures, in the order it shows them;
   //   3. every angle in the small size, a spread of angles first and then the ones between, so the car can be turned at once;
   //   4. every angle in this screen's working size, nearest to where the car is looking first.
   // An angle is drawn in the best size that has arrived for it, and the angle the car is coming to rest at is fetched ahead of
@@ -98,7 +98,8 @@ footer a{color:var(--quiet)}
   var N = 360, BOXW = 0.84375;                      // the share of the stage's width the pictures' box takes
   var SIZES = [["s",675],["m",972],["l",1296],["x",1620]];                           // [folder, picture width], smallest first
   var START = 352, REST = 74;                      // the opening turn, as before: from position 352 round to 74
-  var SPIN = [325,300,277,256,237,220,205,192,180,169,159,150,142,135,129,123,118,113,109,105,102,99,96,93,91,89,87,85,84,83,82,81,80,79,78,77,76,75];                           // the pictures that turn passes through, in order
+  var OPEN = [352,352,352,352,352,352,352,352,352,352,352,351,351,351,351,350,350,350,349,349,349,348,347,347,346,345,345,344,343,342,341,340,339,337,336,335,333,332,330,328,326,324,322,320,318,316,313,311,308,305,303,300,297,293,290,287,283,279,276,272,267,263,259,254,250,245,240,235,230,224,219,213,207,202,196,191,186,181,176,172,167,163,159,154,150,147,143,139,136,133,129,126,123,121,118,115,113,110,108,106,104,102,100,98,96,94,93,91,90,89,87,86,85,84,83,82,81,81,80,79,79,78,77,77,77,76,76,76,75,75,75,75,74,74,74,74,74,74,74,74,74,74,74,74];                           // that turn, sixtieth of a second by sixtieth: it eases away, turns, and eases to rest
+  var HEAD = 33, TAIL = 33;            // its slow start and slow end, where detail shows: those pictures come at the working size
   var stage = document.getElementById('stage'), box = document.getElementById('car'), hint = document.getElementById('hint');
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var pic = function (pos) { return ((Math.ceil(pos) % N) + N) % N + 1; };      // which picture (1 to 360) a position shows
@@ -155,7 +156,7 @@ footer a{color:var(--quiet)}
         if (im.ok && k === SIZES.length - 1 && k !== work) { keep.push(n); if (keep.length > 6) drop(keep.shift(), k); }
         draw();
         if (im.ok && k === work && k > 0) drop(n, 0);                             // the small copy has done its job
-        draw(); ready(); pump();
+        draw(); pump();
       };
       // pictures wanted at once (the opening turn's, the angle the car is landing on) are also unpacked ahead of being drawn, so that
       // showing them never holds up a frame
@@ -178,28 +179,36 @@ footer a{color:var(--quiet)}
     acc += Math.min(100, t - last); last = t;
     var moved = false; while (acc >= 1000 / 60) { acc -= 1000 / 60; if (step()) moved = true; }
     land(); if (moved || cur === end) draw();
-    if (cur !== end) requestAnimationFrame(tick); else { ticking = false; if (opening) { opening = false; pump(); } }
+    if (cur !== end) requestAnimationFrame(tick); else ticking = false;
   }
   function run() { if (!ticking && cur !== end) { ticking = true; last = performance.now(); acc = 1000 / 60; requestAnimationFrame(tick); } }
 
   // ---- the opening turn ----
-  // It starts as soon as all of its pictures are in at the working size (under a second on a fast connection), so it is shown exactly
-  // as it always was. A slower connection is given until 3.5 s to bring them. One too slow for that (fewer than two in five have come
-  // by 1.2 s, or not all by 3.5 s) is sent small copies of the ones still missing, which are the fast start of the turn, the slow end
-  // having been fetched first; the turn then starts once every picture is in at some size, so it never skips one. At 8 s it starts
-  // with whatever has arrived. Until it starts the car stands still, sharp, and can be turned by hand.
-  var started = still, opening = false, slow = false;
-  function ready() {
-    if (started) return;
-    var t = performance.now() - t0, got = 0, some = true;
-    for (var i = 0; i < SPIN.length; i++) { if (have(SPIN[i], work)) got++; if (!best(SPIN[i])) some = false; }
-    if (!slow && ((t >= 1200 && got < SPIN.length * 0.4) || t >= 3500)) { slow = true; SPIN.slice().reverse().forEach(function (n) { if (!best(n)) hurry(n, 0); }); pump(); }
-    if (got === SPIN.length || (slow && some) || t >= 8000) { started = true; opening = true; end = REST; run(); }
+  // It starts as soon as its first few pictures are in and the rest are arriving fast enough to stay ahead of it (a fraction of a
+  // second on a fast connection; 4 s at most), and its pictures arrive in the order it shows them. It eases away from rest and eases back to it, over 2.4 s. If a picture it needs has not come, it waits
+  // for it where it is (a wait at the slow start is not seen) and does not skip; after 1.5 s of waiting in all it goes on regardless.
+  var started = still, opening = !still, oi = 0, olast = 0, oacc = 0, waited = 0;
+  function open(t) {
+    if (!opening) return;
+    if (!olast) {                                                                // not yet turning: begin once the rest can be counted on to arrive ahead of the turn
+      var got = 0, seen = {}, all = 0, el = performance.now() - t0;
+      for (var i = 0; i < OPEN.length; i++) { var n = pic(OPEN[i]); if (seen[n]) continue; seen[n] = 1; all++; if (best(n)) got++; }
+      for (i = 0; i < 12; i++) if (!best(pic(OPEN[i]))) got = -1e9;
+      if (got + got / el * 2200 < all && el < 4000) return requestAnimationFrame(open);
+      started = true; olast = t;
+    }
+    var dt = Math.min(100, t - olast); olast = t; oacc += dt;
+    while (oacc >= 1000 / 60 && oi < OPEN.length) {
+      if (!best(pic(OPEN[oi])) && waited < 1500) { waited += dt; oacc = 0; break; }
+      oacc -= 1000 / 60; cur = OPEN[oi++];
+    }
+    end = REST; draw();
+    if (oi < OPEN.length) requestAnimationFrame(open); else { cur = end = REST; opening = false; draw(); land(); pump(); }
   }
 
   // ---- hand and keys ----
   var held = false, sx = 0, st = 0, pid = null;
-  function touched() { hint.classList.add('gone'); started = true; if (opening) { opening = false; pump(); } }
+  function touched() { hint.classList.add('gone'); started = true; if (opening) { opening = false; end = cur; pump(); } }
   stage.addEventListener('pointerdown', function (e) {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     held = true; pid = e.pointerId; sx = e.clientX; st = 0; stage.classList.add('held'); touched();
@@ -221,14 +230,36 @@ footer a{color:var(--quiet)}
   stage.addEventListener('contextmenu', function (e) { e.preventDefault(); });
   stage.addEventListener('dragstart', function (e) { e.preventDefault(); });
 
+  // ---- footer, as on zaneliu.com: ZL takes a colour from the site's set, a different one each time; Hello takes its rainbow ----
+  (function () {
+    var COLORS = ['rgba(246,147,73,0.64)', 'rgba(231,107,125,0.64)', 'rgba(205,155,255,0.64)', 'rgba(65,85,255,0.64)', 'rgba(125,193,111,0.64)', 'rgba(71,116,230,0.64)', 'rgba(255,79,0,0.64)', 'rgba(0,0,0,1)'];
+    var zl = document.getElementById('zl'), bag = [], lastC = null;
+    function next() {
+      if (!bag.length) { bag = COLORS.slice(); for (var i = bag.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = bag[i]; bag[i] = bag[j]; bag[j] = x; } if (bag.length > 1 && bag[bag.length - 1] === lastC) { bag.push(bag.shift()); } }
+      return (lastC = bag.pop());
+    }
+    var zon = function () { zl.style.color = next(); }, zoff = function () { zl.style.color = ''; };
+    zl.addEventListener('pointerenter', zon); zl.addEventListener('focusin', zon); zl.addEventListener('pointerleave', zoff); zl.addEventListener('focusout', zoff);
+    var hello = document.getElementById('hello'), letters = hello.querySelectorAll('i'), RAINBOW = ['#539D44', '#E2670B', '#E56073', '#B265FF', '#4774E6'], tap = false;
+    var on = function () { for (var i = 0; i < letters.length; i++) letters[i].style.color = RAINBOW[i % RAINBOW.length]; }, off = function () { for (var i = 0; i < letters.length; i++) letters[i].style.color = ''; };
+    hello.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') on(); });
+    hello.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') off(); });
+    hello.addEventListener('focusin', function () { try { if (hello.matches(':focus-visible')) on(); } catch (x) {} });
+    hello.addEventListener('focusout', off);
+    hello.addEventListener('pointerdown', function (e) { tap = e.pointerType === 'touch'; });
+    hello.addEventListener('pointercancel', function () { tap = false; });
+    hello.addEventListener('click', function (e) { if (!tap) return; tap = false; e.preventDefault(); on(); setTimeout(function () { location.href = hello.href; }, 450); });   // a tap shows the rainbow for a moment, then opens the link
+    addEventListener('pageshow', function () { off(); zoff(); });
+  })();
+
   // ---- go ----
   size();
   ask(first, pic(cur), 0); ask(first, pic(cur), work);
-  if (!still) SPIN.slice().reverse().forEach(function (n) { ask(first, n, work); });      // where the turn ends first: that is where it is slowest
+  if (!still) OPEN.forEach(function (pos, i) { ask(first, pic(pos), i < HEAD || i >= OPEN.length - TAIL ? work : 0); });
   if (rest !== work) ask(first, pic(REST), rest);
   [24, 12, 6, 3, 1].forEach(function (s) { for (var k = 0; k < N; k += s) ask(spread, around(pic(REST), k), 0); });
   pump();
-  if (!still) [1210, 3510, 8010].forEach(function (t) { setTimeout(ready, t); });
+  if (!still) requestAnimationFrame(open);
   if ('ResizeObserver' in window) new ResizeObserver(function () { var w = work; size(); if (work !== w) sweep = 0; draw(); landed = 0; land(); pump(); }).observe(stage);
 })();
 </script>
