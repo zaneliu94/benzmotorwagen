@@ -37,7 +37,6 @@ main{margin:8px 8px 0;min-height:calc(100vh - 8px);min-height:calc(100svh - 8px)
 .box{position:absolute;left:9.375%;top:4.1667%;width:84.375%;height:79.1667%}
 .box img{position:absolute;inset:0;width:100%;height:100%;display:block;visibility:hidden;pointer-events:none;-webkit-user-drag:none}
 .box img.on{visibility:visible}
-.box img.over{visibility:visible;z-index:1}
 .stage:focus-visible{outline:2px solid rgba(0,0,0,.2);outline-offset:-2px}
 
 /* The car sits at the middle of the window's height (its own middle, which is a little above the middle of its pictures), wherever
@@ -104,8 +103,8 @@ footer a{color:var(--quiet)}
   var N = 360, BOXW = 0.84375;                      // the share of the stage's width the pictures' box takes
   var SIZES = [["s",675],["m",972],["l",1296],["x",1620]];                           // [folder, picture width], smallest first
   var START = -46, REST = 74;                      // the opening turn: the last 120 degrees into the resting view
-  var OPEN = [-45.96,-45.84,-45.64,-45.36,-44.98,-44.51,-43.95,-43.29,-42.52,-41.66,-40.68,-39.6,-38.41,-37.11,-35.7,-34.18,-32.56,-30.83,-29.0,-27.08,-25.07,-22.97,-20.81,-18.57,-16.28,-13.95,-11.58,-9.18,-6.77,-4.34,-1.92,0.5,2.89,5.27,7.62,9.93,12.21,14.44,16.63,18.78,20.87,22.92,24.91,26.85,28.74,30.58,32.37,34.1,35.79,37.42,39.0,40.53,42.02,43.46,44.85,46.2,47.5,48.76,49.98,51.15,52.29,53.39,54.44,55.46,56.45,57.4,58.31,59.19,60.04,60.85,61.64,62.39,63.11,63.81,64.47,65.11,65.72,66.31,66.86,67.4,67.91,68.39,68.85,69.29,69.7,70.1,70.47,70.82,71.15,71.46,71.75,72.02,72.27,72.5,72.72,72.91,73.09,73.26,73.4,73.53,73.64,73.74,73.82,73.89,73.94,73.97,73.99,74];                           // that turn, sixtieth of a second by sixtieth: it eases away, turns, and eases to rest
-  var HEAD = 108, TAIL = 108;            // its slow start and slow end, where detail shows: those pictures come at the working size
+  var OPEN = [-46,-46,-46,-45,-45,-44,-44,-43,-41,-40,-38,-36,-34,-32,-29,-27,-24,-21,-18,-15,-12,-9,-6,-3,0,3,6,9,11,14,16,19,21,24,26,28,31,33,35,37,39,41,43,45,46,48,50,51,53,54,56,57,59,60,61,62,63,64,65,66,67,68,69,70,70,71,71,72,72,73,73,73,74,74,74,74,74];                           // that turn, sixtieth of a second by sixtieth: it eases away, turns, and eases to rest
+  var HEAD = 77, TAIL = 77;            // its slow start and slow end, where detail shows: those pictures come at the working size
   var stage = document.getElementById('stage'), box = document.getElementById('car'), hint = document.getElementById('hint');
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var pic = function (pos) { return ((Math.round(pos) % N) + N) % N + 1; };      // which picture (1 to 360) a position shows
@@ -128,19 +127,12 @@ footer a{color:var(--quiet)}
     return null;
   }
   function nearest(n) { if (best(n)) return n; for (var d = 1; d <= N / 2; d++) { if (best(around(n, d))) return around(n, d); if (best(around(n, -d))) return around(n, -d); } return 0; }
-  // A position between two pictures is shown as a dissolve between them: the lower one, and the upper one over it at the fraction of
-  // the way across. Both are real renders a degree apart; nothing is invented, but mid-way the two are both faintly visible. It is
-  // what makes a slow turn read as motion: without it the car steps a degree at a time. (BLEND = false shows whole pictures only.)
-  var BLEND = true, over = null;
   function draw() {
-    var f = Math.floor(cur), fr = cur - f, a = null, b = null;
-    if (BLEND && fr > 0.02 && fr < 0.98) { a = best(pic(f)); b = best(pic(f + 1)); if (!a || !b || a.naturalWidth !== b.naturalWidth) a = b = null; }
-    if (!a) { var n = nearest(pic(cur)); if (!n) return; a = best(n, cur === end); }
-    if (over && over !== b) { over.className = over === a ? 'on' : ''; over.style.opacity = ''; over = null; }
-    if (a !== on) { a.className = 'on'; a.style.opacity = ''; if (on && on !== b) on.className = ''; on = a; }
-    if (b) { b.className = 'over'; b.style.opacity = fr.toFixed(3); over = b; }
+    var n = nearest(pic(cur)); if (!n) return;
+    var im = best(n, cur === end); if (im === on) return;
+    im.className = 'on'; if (on) on.className = ''; on = im;
   }
-  function drop(n, k) { var im = pics[n] && pics[n][k]; if (!im || im === on || im === over) return; delete pics[n][k]; if (im.parentNode) box.removeChild(im); }
+  function drop(n, k) { var im = pics[n] && pics[n][k]; if (!im || im === on) return; delete pics[n][k]; if (im.parentNode) box.removeChild(im); }
 
   // ---- fetching, a few at a time ----
   var first = [], spread = [], asked = {}, busy = 0, LANES = 8, sweep = 0;
@@ -185,39 +177,47 @@ footer a{color:var(--quiet)}
     if (rest !== work) ask(first, n, rest, true); ask(first, n, work, true); sweep = 0; pump();
   }
 
-  // ---- turning. Under the hand the car follows the hand exactly. Let go while it is moving, it carries on at the speed it had and
-  // slows to rest as a scrolled page does, losing speed in proportion to its speed; it comes to rest on a whole picture. ----
+  // ---- turning. Under the hand the car follows the hand exactly, with nothing in between. Let go while it is moving, it carries on
+  // at the speed it had and slows steadily to rest, as a scrolled page does. (The old page chased the hand at a tenth of the way per
+  // step, which lagged, and moved in whole pictures, so it stopped dead.) ----
   var ticking = false, last = 0, acc = 0;
-  var follow = 0.16;                               // the share of the way left that is covered each sixtieth of a second: 0.16 for the arrow keys, less for a car let go while moving
+  var follow = 0.16;                               // the share of the way left that is covered each sixtieth of a second: 0.16 for the arrow keys, 0.05 for a car let go while moving
+  var COAST = 320, DECEL = 0.0004, vel = 0, coast = false;
+  // A car let go while moving loses speed in proportion to its speed while it is fast (to a third every 320 ms) and at a steady 400
+  // degrees a second each second once it is slow, so it stops in a finite time. With one picture a degree, a stop that creeps (speed
+  // falling in proportion all the way down) shows its last pictures a third of a second apart, which reads as stutter.
   function step() {
-    if (cur === end) return false;
-    var d = end - cur, m = Math.max(Math.abs(d) * follow, 0.04);                    // never slower than 2.4 degrees a second, so the last degree does not hang between two pictures
-    cur = Math.abs(d) <= m ? end : cur + (d < 0 ? -m : m); return true; }
+    if (coast) {
+      var s = vel < 0 ? -1 : 1, sp = Math.abs(vel), dec = Math.max(sp / COAST, DECEL) * (1000 / 60);
+      if (sp > dec) { vel = s * (sp - dec); cur += vel * (1000 / 60); return true; }
+      coast = false; cur = end = Math.round(cur); return true;       // it stops where its own slowing leaves it (the picture on screen is already this one)
+    }
+    if (cur === end) return false; cur += (end - cur) * follow; if (Math.abs(end - cur) < 0.04) cur = end; return true; }
   function tick(t) {
     acc += Math.min(100, t - last); last = t;
     var moved = false; while (acc >= 1000 / 60) { acc -= 1000 / 60; if (step()) moved = true; }
     land(); if (moved || cur === end) draw();
-    if (cur !== end) requestAnimationFrame(tick); else ticking = false;
+    if (cur !== end || coast) requestAnimationFrame(tick); else ticking = false;
   }
-  function run() { if (!ticking && cur !== end) { ticking = true; last = performance.now(); acc = 1000 / 60; requestAnimationFrame(tick); } }
+  function run() { if (!ticking && (cur !== end || coast)) { ticking = true; last = performance.now(); acc = 1000 / 60; requestAnimationFrame(tick); } }
 
   // ---- the opening turn ----
   // It starts as soon as its first few pictures are in and the rest are arriving fast enough to stay ahead of it (a fraction of a
-  // second on a fast connection; 4 s at most), and its pictures arrive in the order it shows them. It moves on the fog page's arriving curve, cubic-bezier(.3,0,.3,1), over 1.8 s: a gentle start and a long, soft settle. Where it passes more than a picture and a half a step the pictures come small; the rest come at the working size. If a picture it needs has not come, it waits
+  // second on a fast connection; 4 s at most), and its pictures arrive in the order it shows them. It gathers speed over 0.35 s and then slows at a steady rate to rest, about 1.3 s in all (see tools/build.py for why not an eased curve). Where it passes more than two pictures a step they come small; the rest come at the working size. If a picture it needs has not come, it waits
   // for it where it is (a wait at the slow start is not seen) and does not skip; after 1.5 s of waiting in all it goes on regardless.
   var started = still, opening = !still, oi = 0, olast = 0, oacc = 0, waited = 0;
   function open(t) {
     if (!opening) return;
     if (!olast) {                                                                // not yet turning: begin once the rest can be counted on to arrive ahead of the turn
       var got = 0, seen = {}, all = 0, el = performance.now() - t0;
-      for (var i = 0; i < OPEN.length; i++) { var n = pic(Math.ceil(OPEN[i])); if (seen[n]) continue; seen[n] = 1; all++; if (best(n)) got++; }
-      for (i = 0; i < 24; i++) if (!best(pic(Math.ceil(OPEN[i])))) got = -1e9;
-      if (got + got / el * 1500 < all && el < 4000) return requestAnimationFrame(open);
+      for (var i = 0; i < OPEN.length; i++) { var n = pic(OPEN[i]); if (seen[n]) continue; seen[n] = 1; all++; if (best(n)) got++; }
+      for (i = 0; i < 16; i++) if (!best(pic(OPEN[i]))) got = -1e9;
+      if (got + got / el * 1100 < all && el < 4000) return requestAnimationFrame(open);
       started = true; olast = t;
     }
     var dt = Math.min(100, t - olast); olast = t; oacc += dt;
     while (oacc >= 1000 / 60 && oi < OPEN.length) {
-      if (!(best(pic(Math.floor(OPEN[oi]))) && best(pic(Math.ceil(OPEN[oi])))) && waited < 1500) { waited += dt; oacc = 0; break; }
+      if (!best(pic(OPEN[oi])) && waited < 1500) { waited += dt; oacc = 0; break; }
       oacc -= 1000 / 60; cur = OPEN[oi++];
     }
     end = REST; draw();
@@ -226,11 +226,11 @@ footer a{color:var(--quiet)}
 
   // ---- hand and keys ----
   var held = false, sx = 0, pid = null, trail = [];
-  var TURN = 1, COAST = 320;                       // a drag across the whole stage is one turn; a released car's speed falls to a third every 320 ms
+  var TURN = 1;                                    // a drag across the whole stage is one turn
   function touched() { hint.classList.add('gone'); started = true; if (opening) { opening = false; end = cur; pump(); } }
   stage.addEventListener('pointerdown', function (e) {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
-    held = true; pid = e.pointerId; sx = e.clientX; stage.classList.add('held'); touched(); end = cur; trail = [[performance.now(), cur]];
+    held = true; pid = e.pointerId; sx = e.clientX; stage.classList.add('held'); touched(); coast = false; end = cur; trail = [[performance.now(), cur]];
     try { stage.setPointerCapture(pid); } catch (x) {}
   });
   stage.addEventListener('pointermove', function (e) {
@@ -244,12 +244,13 @@ footer a{color:var(--quiet)}
     var now = performance.now(), a = trail[0], z = trail[trail.length - 1], v = 0;                 // degrees a millisecond, over the last 90 ms of the hand
     if (trail.length > 1 && now - z[0] < 60 && z[0] > a[0]) v = (z[1] - a[1]) / (z[0] - a[0]);       // a hand that stopped before letting go leaves the car where it is
     v = Math.max(-1.2, Math.min(1.2, v));
-    follow = 1 - Math.exp(-1000 / 60 / COAST); end = Math.round(cur + v * COAST); run();     // where that speed, slowing so, comes to rest
+    var sp = Math.abs(v), vc = DECEL * COAST, far = sp > vc ? (sp - vc) * COAST + vc * vc / (2 * DECEL) : sp * sp / (2 * DECEL);
+    vel = v; coast = far >= 1; end = Math.round(cur + (v < 0 ? -1 : 1) * far); if (!coast) { end = cur = Math.round(cur); draw(); land(); } run();     // where that speed, slowing so, comes to rest
   }
   stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
   stage.addEventListener('keydown', function (e) {
     var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
-    e.preventDefault(); touched(); follow = 0.16; end = Math.round(end) + d * (e.shiftKey ? 30 : 8); run();
+    e.preventDefault(); touched(); coast = false; follow = 0.16; end = Math.round(end) + d * (e.shiftKey ? 30 : 8); run();
   });
   addEventListener('scroll', function () { if ((window.scrollY || 0) > 60) hint.classList.add('gone'); }, { passive: true });      // on the way to the footer the hint is in the way
   stage.addEventListener('contextmenu', function (e) { e.preventDefault(); });
@@ -280,7 +281,7 @@ footer a{color:var(--quiet)}
   // ---- go ----
   size();
   ask(first, pic(cur), 0); ask(first, pic(cur), work);
-  if (!still) OPEN.forEach(function (pos, i) { var k = i && Math.abs(pos - OPEN[i - 1]) > 1.5 ? 0 : work; ask(first, pic(Math.floor(pos)), k); ask(first, pic(Math.ceil(pos)), k); if (i === 11 && rest !== work) ask(first, pic(REST), rest); });   // the picture it comes to rest on is fetched early in its resting size, so nothing sharpens after it stops
+  if (!still) OPEN.forEach(function (pos, i) { ask(first, pic(pos), i && Math.abs(pos - OPEN[i - 1]) > 2 ? 0 : work); if (i === 11 && rest !== work) ask(first, pic(REST), rest); });   // the picture it comes to rest on is fetched early in its resting size, so nothing sharpens after it stops
   if (rest !== work) ask(first, pic(REST), rest);
   [24, 12, 6, 3, 1].forEach(function (s) { for (var k = 0; k < N; k += s) ask(spread, around(pic(REST), k), 0); });
   pump();
