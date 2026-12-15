@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="The Benz Patent-Motorwagen, modelled piece by piece. Drag to turn it through 360 degrees.">
 <meta name="theme-color" content="#ffffff">
-<link rel="preload" as="image" href="f/s/355.webp" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="f/s/135.webp" type="image/webp" fetchpriority="high">
 <link rel="apple-touch-icon" sizes="180x180" href="resources/favicons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="resources/favicons/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="resources/favicons/favicon-16x16.png">
@@ -30,7 +30,7 @@ main{margin:8px 8px 0;min-height:calc(100vh - 8px);min-height:calc(100svh - 8px)
 
 /* ---- the car ---- */
 .stage{position:relative;width:var(--w);height:calc(var(--w)*.75);margin:0 auto;margin-top:max(calc(-24px - (100vw - 16px)*.049 - var(--w)*.0615),calc(50vh - var(--w)*.318 - 36px - (100vw - 16px)*.049));margin-top:max(calc(-24px - (100vw - 16px)*.049 - var(--w)*.0615),calc(50svh - var(--w)*.318 - 36px - (100vw - 16px)*.049));overflow:hidden;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;outline:0;
-  background:url(data:image/webp;base64,UklGRggCAABXRUJQVlA4IPwBAADwDACdASpgAEQAPxGAtVUsKCSjJn1bAYAiCWUADojWAy8mCOloaIJ0AXOgKVcf5RgHvDgBwXdNScjvQIXhXIKIVPHXxVPr/SzK5yq3yoiBBQhhP226Tj49svEjW17MJaswBxaV94qWuOKRAR6DyhcAAP7yPP2WxD7LGlGXhVzmK/7YXuV+nqv0dLpZC071rqVmFzAa8xloYHF93u+J0XY1n6gVsj5JuGjME5Jpv445PaLquhOprZtDExBMTO7YmEezi0HvNisJCEbD+E1IP84Tgpgq7ugeJo1CM7ddfDUhaTP4I4ANApA7/J9D3MmVa2hOTV3/WVijwi8rRKNUXF061738ZVlhw2t5UiWkDdYcSa9RdO4ewDhSJg6zBVM5dp+NrKU6t1TrmyeZuDbsp2CiDwiMD1+z+sDm1Cv4krJacMRNSfn9L1OxL5AkiwpGZbAWGZnJGpsA0giPj2ccGZ+xgbpZ2GGlHPDs/VNk/5/bYLg205KBJ5Qid7W4kAU03lUwDdlkvath7Gg4fUPtwpYnHyb3oH9SRyR2vFdRYjbwFpHs6Na7exAxGZayTqGTne5cPuUBiERtdd8bKK9+0Ujp9R2h4WmqzNBRZ54Ns6rTovDRjLEpXFRk79eeWV7qVd8k/0wxOZtw3nRPpPtoORs925QVtJMPo/V0AAAA) no-repeat 60.0% 20.0%/84.375% 79.1667%}
+  background:url(data:image/webp;base64,UklGRgIDAABXRUJQVlA4IPYCAADwEACdASpgAEQAPxF0r1IsJqQiq9osoYAiCWcA1q70Nb11MOHlqaW6ah5OqdteY95vDsWehWOJ5ix/1BmwvoOHPrUaS8RLdnkuNYoA5UNyNcGMbf3Z27Vz/p9kA9T4EifozgWv9utVzn0leK0Kre86NSQ2OF9c/j+NDEuPZOIm7o38P1PmHj9VycyEalCu5sAA/vQxDfuym7hXpphk4kAdWSLHfz4VcbtUjFj4QH6f+rRGJUQTWqyDCBwrUoH/Y25RiPyC40mJNyHAR2ey7T+iaoQF/Chc+T5nGIakeg0DrZ14j7xBnPubRUGQY6jsRTfhdJbabad/xczFYzqLHX/Ak7Ocv3iWrhICRiwG/X4exMpwIJm/L7qDOL6roMIjNSipiMjU5Sza50tPNxRne4qN2GYZvgQUOAIT4qYJkbnEfj73Cb8J01Hv+EM5RH4MTyOOoh1at+MQJ8TY9/c8Mf9Htfum08RBazEpm+yhSGrljnSrfTpAHO2xrc8F5Omo+3oZiWQkrQp/Qpg9PIU5Gm1gypNt9ZJBMhIYBk3uJO8sIbnYbTyjWM6Vo3hG66mDT8tGP3Ekjto3+yFhh4k9iKfvoySW8ia91oRiaqx4ApgKst2lUIeEaXZqv5cwAltw2GVfnB7ALT8U0YB1k1OmzqkQImxRx4aONkXvK9fTN4/hUyY9yfJD486MHca6MP/BJ7ExS6TvyUv/j1dDsPRtt72Q4o7wWqZVrP0sMdDmwem/9Jv07Okw4WGDPnb+3gdtQLP/F3T8wz5WZq+5m3P5FZI505KWS/weGd4taMJ4FBelghklF/ye0V0sYY5NbQGmOEJe7zofg09uFqAkZ/VoPXqTuN2poVE9RHOhjgFb8eJQDhOskuyeght3IzuuIwFptKfS+lJ3zjzjfnJFYH6alTwa7uizGfSYEw5EuM0amZFqHOSzY6F/HMKOqie8bVYXRYYgOt5NhpDJtNzyDLQ17C8l1qCblvto+HkfbAPt/le/mY17AAAAAA==) no-repeat 60.0% 20.0%/84.375% 79.1667%}
 .stage.held{cursor:grabbing}
 /* The pictures lie one over another in the box the car occupies, and only the one for the present angle is visible: the same way the
    page has always shown them, so the turn is as smooth as it was. (Nothing else may be styled on the two states: it makes pictures flicker.) */
@@ -102,9 +102,9 @@ footer a{color:var(--quiet)}
   // everything else, so it is sharp by the time the car stops.
   var N = 360, BOXW = 0.84375;                      // the share of the stage's width the pictures' box takes
   var SIZES = [["s",675],["m",972],["l",1296],["x",1620]];                           // [folder, picture width], smallest first
-  var START = -6, REST = 74;                       // the opening turn: the last 80 degrees into the resting view
-  var OPEN = [-6,-6,-6,-6,-5,-5,-4,-4,-3,-2,-1,1,2,4,5,7,9,11,13,15,17,19,21,23,25,27,29,31,33,35,36,38,40,41,43,44,46,47,49,50,52,53,54,55,57,58,59,60,61,62,63,64,65,65,66,67,68,68,69,70,70,71,71,72,72,72,73,73,73,74,74,74,74,74,74];                           // that turn, sixtieth of a second by sixtieth: it eases away, turns, and eases to rest
-  var HEAD = 75, TAIL = 75;            // its slow start and slow end, where detail shows: those pictures come at the working size
+  var START = 134, REST = 74;                      // the opening turn: from the side view, 60 degrees back to the resting view
+  var OPEN = [134,134,134,134,133,133,133,132,131,130,130,128,127,126,124,123,121,120,118,116,114,113,111,109,108,106,104,103,101,100,99,97,96,95,93,92,91,90,89,88,87,86,85,84,83,82,81,81,80,79,79,78,78,77,77,76,76,75,75,75,75,74,74,74,74,74,74];                           // that turn, sixtieth of a second by sixtieth: it eases away, turns, and eases to rest
+  var HEAD = 67, TAIL = 67;            // its slow start and slow end, where detail shows: those pictures come at the working size
   var stage = document.getElementById('stage'), box = document.getElementById('car'), hint = document.getElementById('hint');
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var pic = function (pos) { return ((Math.round(pos) % N) + N) % N + 1; };      // which picture (1 to 360) a position shows
@@ -203,15 +203,18 @@ footer a{color:var(--quiet)}
 
   // ---- the opening turn ----
   // It starts as soon as its first few pictures are in and the rest are arriving fast enough to stay ahead of it (a fraction of a
-  // second on a fast connection; 4 s at most), and its pictures arrive in the order it shows them. It gathers speed over 0.35 s and then slows at a steady rate to rest, about 1.3 s in all (see tools/build.py for why not an eased curve). Where it passes more than two pictures a step they come small; the rest come at the working size. If a picture it needs has not come, it waits
+  // second on a fast connection; 4 s at most), and its pictures arrive in the order it shows them. It gathers speed over 0.35 s and then slows at a steady rate to rest, about 1.1 s in all (see tools/build.py for why not an eased curve). Where it passes more than two pictures a step they come small; the rest come at the working size. If a picture it needs has not come, it waits
   // for it where it is (a wait at the slow start is not seen) and does not skip; after 1.5 s of waiting in all it goes on regardless.
-  var started = still, opening = !still, oi = 0, olast = 0, oacc = 0, waited = 0;
+  var started = still, opening = !still, oi = 0, olast = 0, oacc = 0, waited = 0, slow = false;
   function open(t) {
     if (!opening) return;
     if (!olast) {                                                                // not yet turning: begin once the rest can be counted on to arrive ahead of the turn
       var got = 0, seen = {}, all = 0, el = performance.now() - t0;
       for (var i = 0; i < OPEN.length; i++) { var n = pic(OPEN[i]); if (seen[n]) continue; seen[n] = 1; all++; if (best(n)) got++; }
       for (i = 0; i < 16; i++) if (!best(pic(OPEN[i]))) got = -1e9;
+      if (!slow && el >= 1200 && got < all * 0.4) {                               // a slow connection: the pictures still missing are sent small, in the order the turn shows them
+        slow = true; for (i = OPEN.length - 1; i >= 0; i--) if (!best(pic(OPEN[i]))) hurry(pic(OPEN[i]), 0); pump();
+      }
       if (got + got / el * 1100 < all && el < 4000) return requestAnimationFrame(open);
       started = true; olast = t;
     }
