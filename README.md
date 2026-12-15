@@ -6,13 +6,25 @@ https://www.zaneliu.com/benzmotorwagen. One page, no libraries: `index.html` and
 ## How it shows the car
 
 The car is 360 pictures, one for each degree. Nothing about what is shown is reduced: every angle, at the size the screen needs
-(never less than the 1536-pixel frames the page had before), turning with the same motion as before (sixty steps a second, each a
-tenth of the way to where the car is headed; a drag across the car is seven turns).
+(never less than the 1536-pixel frames the page had before). Only whole pictures are ever shown; nothing is blended.
+
+How it moves:
+
+- **Opening turn:** from the side view, 64 degrees back to the resting view (picture 71), in about 0.8 s. It gathers speed over
+  0.45 s and is then let go, coming to rest exactly as a flung car does.
+- **Drag:** the car follows the hand exactly; a drag across the stage is one turn.
+- **Let go while moving:** it carries on at the hand's speed and slows as a scrolled page does: in proportion to its speed while fast
+  (to a third every 320 ms), then at a steady 500 degrees a second each second, so it stops in a finite time. With one picture a
+  degree, a stop that creeps shows its last pictures one at a time, which reads as stutter.
+- **Arrow keys:** 8 degrees a press, 30 with Shift.
+
+The Urban Rover 360 (`zaneliu94/urbanrover`) is the same page with its own pictures and numbers. Keep the two in step.
 
 What makes it quick is the order in which things arrive:
 
 1. **The first picture at once.** A tiny copy of it is inside `index.html`, so the car is on screen before anything else is fetched.
-2. **The opening turn's pictures**, at full size. The turn starts when they are all in (under a second on a fast connection).
+2. **The opening turn's pictures**, at full size, in the order it shows them. The turn starts as soon as they are arriving fast
+   enough to stay ahead of it (well under a second on a fast connection). On a slow connection the ones still missing come small.
 3. **Every angle in a small size** (a spread of angles first, then the ones between), so the car can be turned by hand almost at once.
 4. **Every angle at full size**, nearest to where the car is looking first.
 
