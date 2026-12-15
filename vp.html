@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Viewport check</title>
+<style>
+html,body{margin:0;background:#fff;color:#111;font:13px/1.5 -apple-system,system-ui,sans-serif}
+.l{position:absolute;left:0;right:0;height:0;border-top:2px solid;font-size:11px;line-height:1;padding:2px 0 0 8px;white-space:nowrap}
+.l span{background:#fff;padding:0 4px}
+pre{position:absolute;left:12px;top:12px;margin:0;font:11px/1.45 ui-monospace,Menlo,monospace;background:rgba(255,255,255,.85);padding:6px 8px;border-radius:8px;max-width:calc(100vw - 40px);white-space:pre-wrap}
+.p{position:absolute;left:0;top:0;width:1px;visibility:hidden}
+#fx{position:fixed;left:0;top:0;bottom:0;width:1px;visibility:hidden}
+#tall{height:200vh}
+</style></head><body>
+<div class="p" id="vh" style="height:100vh"></div><div class="p" id="svh" style="height:100svh"></div><div class="p" id="lvh" style="height:100lvh"></div><div class="p" id="dvh" style="height:100dvh"></div><div id="fx"></div>
+<div class="p" id="sat" style="height:env(safe-area-inset-top,0px)"></div><div class="p" id="sab" style="height:env(safe-area-inset-bottom,0px)"></div>
+<div class="l" id="Lsvh" style="top:50svh;color:#d33"><span>half of svh</span></div>
+<div class="l" id="Llvh" style="top:50lvh;color:#06c;padding-left:110px"><span>half of lvh</span></div>
+<div class="l" id="Ldvh" style="top:50dvh;color:#0a0;padding-left:210px"><span>half of dvh</span></div>
+<div class="l" id="Linner" style="color:#a0a;padding-left:8px;border-top-style:dashed"><span>half of innerHeight</span></div>
+<div class="l" id="Lscreen" style="color:#f80;padding-left:160px;border-top-style:dashed"><span>half of screen height</span></div>
+<pre id="out"></pre><div id="tall"></div>
+<script>
+function h(id){return Math.round(document.getElementById(id).getBoundingClientRect().height*10)/10}
+function show(){var v=window.visualViewport||{},s=screen,sh=Math.max(s.width,s.height),sw=Math.min(s.width,s.height),port=innerHeight>=innerWidth,scr=port?sh:sw;
+ document.getElementById('Linner').style.top=(innerHeight/2)+'px';document.getElementById('Lscreen').style.top=(scr/2)+'px';
+ document.getElementById('out').textContent=['Screenshot this page as it first loads, in each layout. Do not scroll.','',
+ 'inner '+innerWidth+' x '+innerHeight+'   outer '+outerWidth+' x '+outerHeight,
+ 'screen '+s.width+' x '+s.height+'  avail '+s.availWidth+' x '+s.availHeight+'  dpr '+devicePixelRatio,
+ 'visualViewport '+Math.round(v.width)+' x '+Math.round(v.height)+'  offsetTop '+v.offsetTop+'  scale '+v.scale,
+ 'docElement.clientHeight '+document.documentElement.clientHeight,
+ '100vh '+h('vh')+'  100svh '+h('svh')+'  100lvh '+h('lvh')+'  100dvh '+h('dvh'),
+ 'fixed top:0 bottom:0 = '+h('fx'),
+ 'safe-area top '+h('sat')+'  bottom '+h('sab'),
+ 'screenY '+window.screenY+'  screenTop '+window.screenTop,
+ navigator.userAgent].join('\n');}
+show();addEventListener('resize',show);if(window.visualViewport)visualViewport.addEventListener('resize',show);setInterval(show,1000);
+</script></body></html>
