@@ -1,1 +1,297 @@
-<!DOCTYPE html><html lang="en"> <head> <title>Benz Motorwagen 360 — Zane Liu</title> <!-- Global site tag (gtag.js) - Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=UA-163928670-1"></script><script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'UA-163928670-1');</script><meta charset="utf-8"> <meta http-equiv='content-type' content='text/html; charset=utf-8'/> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"> <link href="./css/styles.min.css" rel="stylesheet"> <link href="./src/styles/threesixty.css" rel="stylesheet"> <script src='../bower_components/jquery/jquery.js'></script> <link href='https://fonts.googleapis.com/css?family=Lato:100,300,400,700,900%7COpen+Sans:300,400,600,700' rel='stylesheet' type='text/css'><link rel="apple-touch-icon" sizes="180x180" href="./resources/favicons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="./resources/favicons/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/resource/favicons/favicon-16x16.png"><link rel="manifest" href="./resources/favicons/site.webmanifest"><link rel="mask-icon" href="./resources/favicons/safari-pinned-tab.svg" color="#787878"><meta name="msapplication-TileColor" content="#ffc40d"><meta name="theme-color" content="#ffffff"><script type="text/javascript" src="https://code.jquery.com/jquery-1.8.3.min.js"></script> </head> <body style="background-color:#FFF;"><div><div class="head left" style="float: left; font-size:1.1em; font-family: 'Open Sans', sans-serif; font-weight: 300; letter-spacing: .02em;"><a class="return" href="https://www.zaneliu.com/benzmotorwagen" style="text-decoration:none"><span style="font-weight:600; padding-right: 11px; letter-spacing: .02em;">✕</span>Return</a></div><div class="flex head right" style="float: right;"><a href="https://www.zaneliu.com/"><img src="./resources/ZL.png" onmouseover="this.src='./resources/ZL-dark.png';" onmouseout="this.src='./resources/ZL.png';" alt="zl-logo" style="width: 1.52em; height: 1.52em;"></a></div></div><div class="threesixty benz"> <div class="spinner" style="background-color:#FFF"> <span class="percent" style="color:#181717; font-size:24px; font-family: 'Open Sans', sans-serif; font-weight: 600; letter-spacing: .02em;">0%</span> </div><a href="javascript:;" ontouchstart="document.getElementById('instructions' ).style.display='none';" onmousedown="document.getElementById('instructions').style.display='none';"><ol class="threesixty_images"></ol> </a> </div><div id="instructions" style="text-align:center; position: fixed; bottom: 0; width: 100%;; margin-left: auto; background-color:#9B9B9B; margin-right: auto; left: 0; right: 0;"> <div> <p style="font-family: open sans; font-size: .74em; font-weight: 100; letter-spacing: .02em; color:#FFF">Click or tap to rotate</p></div></div><div class="footer"><div style="float: left; padding-left: 14.4%; padding-bottom: 2.3%;"><a class="return" href="https://www.zaneliu.com/"><p style="font-family: open sans; font-size: 11.7px; font-weight: 610; letter-spacing: .1361em">ZL</p></a></div><div style="float: left; padding-left: 14.4px; padding-bottom: 2.3%;"><p style="font-family: open sans; font-size: 11.7px; font-weight: 100; color: rgba(0,0,0,.38); letter-spacing: .02em;">Copyright © <span id="copyright-year"></span> Zane Liu.</p></div><div style="float: left; padding-left: 14.4px; padding-bottom: 2.3%;"><p style="font-family: open sans; font-size: 11.7px; font-weight: 100; color: rgba(0,0,0,.38); letter-spacing: .02em;">All Rights Reserved.</p></div><div style="float: left; padding-left: 14.4px; padding-bottom: 2.3%;"><a class="return" href="https://www.zaneliu.com/connect"><p style="font-family: open sans; font-size: 11.7px; font-weight: 100; letter-spacing: .02em;">Contact Zane</p></a></div></div><script type="text/javascript" src="./src/js/threesixty.min.js"></script> <script type="text/javascript">function init(){benz=$(".benz").ThreeSixty({totalFrames:360,endFrame:74,currentFrame:352,imgList:".threesixty_images",progress:".spinner",imagePath:"benz3/",filePrefix:"",ext:".jpg",height:994,width:1500,navigation:!1,disableSpin:!1,responsive:!0})}window.onload=init;var benz; </script> <script type="text/javascript">function nocontext(e){var clickedTag=(e==null) ? event.srcElement.tagName : e.target.tagName; if (clickedTag=="IMG") return false;}document.oncontextmenu=nocontext;</script> <script>(function(){var y=document.getElementById("copyright-year");if(y)y.textContent=new Date().getFullYear();})();</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Benz Motorwagen 360 — Zane Liu</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The Benz Patent-Motorwagen, modelled piece by piece. Drag to turn it through 360 degrees.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preload" as="image" href="f/s/135.webp" type="image/webp" fetchpriority="high">
+<link rel="apple-touch-icon" sizes="180x180" href="resources/favicons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="resources/favicons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="resources/favicons/favicon-16x16.png">
+<link rel="mask-icon" href="resources/favicons/safari-pinned-tab.svg" color="#787878">
+<style>
+/* The type is zaneliu.com's: the system typeface on Apple devices, Open Sans everywhere else (loaded at the foot of the page, and only
+   by devices that need it). The footer is zaneliu.com's footer, measured on the live site at widths from 320 to 1920. */
+:root{--sans:-apple-system,BlinkMacSystemFont,"Open Sans",sans-serif;--serif:ui-serif,"New York",Georgia,serif;--quiet:rgba(0,0,0,.38)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:#fff;color:#333;font-family:var(--sans);font-size:16px}
+a{color:var(--quiet);text-decoration:none}
+main{margin:8px 8px 0;min-height:calc(100vh - 8px);min-height:calc(100svh - 8px)}      /* the footer starts below the first screen, which stays as it was */
+
+/* ---- top: Return on the left, the mark on the right (placed as before) ---- */
+.top{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-start;padding:4.9% 9.5% 4px}
+.return{display:inline-flex;align-items:center;gap:10px;font-size:18px;font-weight:300;letter-spacing:.36px;line-height:24px;color:#999}
+.return svg{width:12px;height:12px;flex:none;overflow:visible;position:relative;top:1px}
+.mark{display:block;width:1.52em;height:1.52em;background:rgb(171,212,170);-webkit-mask:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAQAAABIkb+zAAAEDElEQVR42u2aP4wVRRzHPzOzxxHFPMDIISRAAgk2GhqMjZLQaIIFVibSEBNCo+EqNYZIAppQUVBBY6GVUQkFhAYSQ6OBQmODhkBBPP4dHGf4c+a93RmLR/F4b+e9/e3O7vPO+W4ul7zs7sznN9+Z3+zMQFRUVFRUVFRUVFRU1CKVwqAE97sC92QF35Vfsiv8/FJpgQNswqJ7oqE8//t/UznR08xymLRAyZN8xmosquc9Ds1jvuKRBOEaLug1y/JcOPrCsJKF3OctUyOf71HCA1KcqB/4ZdHMFeon4LjH2r6SHYo5rKTIhIQkKIARlT0IkMiK1OjF3Yl1oNgvIQC7mAEUjslm2zTBYrGiQpW331gMl2ijK7SDkgUg4YVgHdmhucl0wXCoMC2VME1L1AKaBfbyDnYA22L4iBnMf302s5nbWGxfBk1xnIRCeaCbiW/j+t5iccyxRpaJjdD9y/ieqYH4Wwx/8kkl9zcgAxzF0RmYv6S02VEw/kFbQFr9naSkufb5snD1xwSg0KziKo6sr/oZjl9YLsgpYwEwwNdPo/1soRmPeA0Eg/EYAAzwfk71u79MC+wzFgCNYoN38Dwn/rJuGEBhgDO59rHMsklknzEAGODjnMGzC7RHaJ/GATTwKg/Jcu3zbYnqNwqgMEzys2fwvM6LpSZlCljFnSYADHAk1/0pGW+L3d8wgAHepOPJvcdK2WeUhR7IllVG5d4WVzz2+Y3nS3/PDQOYZ20oAAOc9OTeBV4vaZ/GAAzwnjf3fg7SFZxmARSK9cx4cu9PJMLc2ziAAU557DPP1gr2aQTAAPu9uXdf6dGnIQANvMK8J/f+WLn6NQMoDBNc9Ezd/mJdgAWRWgEMcNA7+uwOEP9aATTwBv94cu+JSoNnUYCXywMoNCv43ZN7r9AKtJZaG0ACHPdM3dq8FcQ+NQIY4F2cxz5HglW/JgCFYoobWM+yyWSl3NsAgAG+C7RsUgSgxa1cgL/LARjgw9zBs4PjQED71AKggS3MeXLvWfGyScMACoPhgif33mVjUPsEB+juzH7qzb0fBLZPcAADbOeJxz7fBMq9MgAlA3iOX3Nyr326bFLHVvhwgHWyHZqMQ2wj7Yuzw7HAfu6TkAkQHApX8LQEQ3aaC7eBYhen0QMPOBRPuMREzwagK1T4Ms7zBWro3QpHiz8GDnsAZFymLbHQ3YGGrHr9MHLU8lmoxJXw0pCzKvINuwzDYxo8rDD8qI0utdlNxW9azf/rtAoRYKxKKo7Zg33A1Xa3B0AF3s1Ugt3iACdWEjrik7nDlDJR6NQoQJuO8KRSzvim2NbTnN0mdRVQHJp5ZkZk4m7v2yKaJqpn/hZ93y1wfKz+jrx0ohgVFRUVFRUVFRUVFVVG/wKndTlWInaXDQAAAABJRU5ErkJggg==) center/contain no-repeat;mask:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAQAAABIkb+zAAAEDElEQVR42u2aP4wVRRzHPzOzxxHFPMDIISRAAgk2GhqMjZLQaIIFVibSEBNCo+EqNYZIAppQUVBBY6GVUQkFhAYSQ6OBQmODhkBBPP4dHGf4c+a93RmLR/F4b+e9/e3O7vPO+W4ul7zs7sznN9+Z3+zMQFRUVFRUVFRUVFRU1CKVwqAE97sC92QF35Vfsiv8/FJpgQNswqJ7oqE8//t/UznR08xymLRAyZN8xmosquc9Ds1jvuKRBOEaLug1y/JcOPrCsJKF3OctUyOf71HCA1KcqB/4ZdHMFeon4LjH2r6SHYo5rKTIhIQkKIARlT0IkMiK1OjF3Yl1oNgvIQC7mAEUjslm2zTBYrGiQpW331gMl2ijK7SDkgUg4YVgHdmhucl0wXCoMC2VME1L1AKaBfbyDnYA22L4iBnMf302s5nbWGxfBk1xnIRCeaCbiW/j+t5iccyxRpaJjdD9y/ieqYH4Wwx/8kkl9zcgAxzF0RmYv6S02VEw/kFbQFr9naSkufb5snD1xwSg0KziKo6sr/oZjl9YLsgpYwEwwNdPo/1soRmPeA0Eg/EYAAzwfk71u79MC+wzFgCNYoN38Dwn/rJuGEBhgDO59rHMsklknzEAGODjnMGzC7RHaJ/GATTwKg/Jcu3zbYnqNwqgMEzys2fwvM6LpSZlCljFnSYADHAk1/0pGW+L3d8wgAHepOPJvcdK2WeUhR7IllVG5d4WVzz2+Y3nS3/PDQOYZ20oAAOc9OTeBV4vaZ/GAAzwnjf3fg7SFZxmARSK9cx4cu9PJMLc2ziAAU557DPP1gr2aQTAAPu9uXdf6dGnIQANvMK8J/f+WLn6NQMoDBNc9Ezd/mJdgAWRWgEMcNA7+uwOEP9aATTwBv94cu+JSoNnUYCXywMoNCv43ZN7r9AKtJZaG0ACHPdM3dq8FcQ+NQIY4F2cxz5HglW/JgCFYoobWM+yyWSl3NsAgAG+C7RsUgSgxa1cgL/LARjgw9zBs4PjQED71AKggS3MeXLvWfGyScMACoPhgif33mVjUPsEB+juzH7qzb0fBLZPcAADbOeJxz7fBMq9MgAlA3iOX3Nyr326bFLHVvhwgHWyHZqMQ2wj7Yuzw7HAfu6TkAkQHApX8LQEQ3aaC7eBYhen0QMPOBRPuMREzwagK1T4Ms7zBWro3QpHiz8GDnsAZFymLbHQ3YGGrHr9MHLU8lmoxJXw0pCzKvINuwzDYxo8rDD8qI0utdlNxW9azf/rtAoRYKxKKo7Zg33A1Xa3B0AF3s1Ugt3iACdWEjrik7nDlDJR6NQoQJuO8KRSzvim2NbTnN0mdRVQHJp5ZkZk4m7v2yKaJqpn/hZ93y1wfKz+jrx0ohgVFRUVFRUVFRUVFVVG/wKndTlWInaXDQAAAABJRU5ErkJggg==) center/contain no-repeat}
+@media (hover:hover){.return:hover{color:#333}.mark:hover{background:#000}}
+
+/* ---- the car ---- */
+.stage{position:relative;width:var(--w);height:calc(var(--w)*.75);margin:0 auto;margin-top:max(calc(-24px - (100vw - 16px)*.049 - var(--w)*.0615),calc(50vh - var(--w)*.318 - 36px - (100vw - 16px)*.049));margin-top:max(calc(-24px - (100vw - 16px)*.049 - var(--w)*.0615),calc(50svh - var(--w)*.318 - 36px - (100vw - 16px)*.049));overflow:hidden;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;outline:0;
+  background:url(data:image/webp;base64,UklGRgIDAABXRUJQVlA4IPYCAADwEACdASpgAEQAPxF0r1IsJqQiq9osoYAiCWcA1q70Nb11MOHlqaW6ah5OqdteY95vDsWehWOJ5ix/1BmwvoOHPrUaS8RLdnkuNYoA5UNyNcGMbf3Z27Vz/p9kA9T4EifozgWv9utVzn0leK0Kre86NSQ2OF9c/j+NDEuPZOIm7o38P1PmHj9VycyEalCu5sAA/vQxDfuym7hXpphk4kAdWSLHfz4VcbtUjFj4QH6f+rRGJUQTWqyDCBwrUoH/Y25RiPyC40mJNyHAR2ey7T+iaoQF/Chc+T5nGIakeg0DrZ14j7xBnPubRUGQY6jsRTfhdJbabad/xczFYzqLHX/Ak7Ocv3iWrhICRiwG/X4exMpwIJm/L7qDOL6roMIjNSipiMjU5Sza50tPNxRne4qN2GYZvgQUOAIT4qYJkbnEfj73Cb8J01Hv+EM5RH4MTyOOoh1at+MQJ8TY9/c8Mf9Htfum08RBazEpm+yhSGrljnSrfTpAHO2xrc8F5Omo+3oZiWQkrQp/Qpg9PIU5Gm1gypNt9ZJBMhIYBk3uJO8sIbnYbTyjWM6Vo3hG66mDT8tGP3Ekjto3+yFhh4k9iKfvoySW8ia91oRiaqx4ApgKst2lUIeEaXZqv5cwAltw2GVfnB7ALT8U0YB1k1OmzqkQImxRx4aONkXvK9fTN4/hUyY9yfJD486MHca6MP/BJ7ExS6TvyUv/j1dDsPRtt72Q4o7wWqZVrP0sMdDmwem/9Jv07Okw4WGDPnb+3gdtQLP/F3T8wz5WZq+5m3P5FZI505KWS/weGd4taMJ4FBelghklF/ye0V0sYY5NbQGmOEJe7zofg09uFqAkZ/VoPXqTuN2poVE9RHOhjgFb8eJQDhOskuyeght3IzuuIwFptKfS+lJ3zjzjfnJFYH6alTwa7uizGfSYEw5EuM0amZFqHOSzY6F/HMKOqie8bVYXRYYgOt5NhpDJtNzyDLQ17C8l1qCblvto+HkfbAPt/le/mY17AAAAAA==) no-repeat 60.0% 20.0%/84.375% 79.1667%}
+.stage.held{cursor:grabbing}
+/* The pictures lie one over another in the box the car occupies, and only the one for the present angle is visible: the same way the
+   page has always shown them, so the turn is as smooth as it was. (Nothing else may be styled on the two states: it makes pictures flicker.) */
+.box{position:absolute;left:9.375%;top:4.1667%;width:84.375%;height:79.1667%}
+.box img{position:absolute;inset:0;width:100%;height:100%;display:block;visibility:hidden;pointer-events:none;-webkit-user-drag:none}
+.box img.on{visibility:visible}
+.stage:focus-visible{outline:2px solid rgba(0,0,0,.2);outline-offset:-2px}
+
+/* The car sits at the middle of the window's height (its own middle, which is a little above the middle of its pictures), wherever
+   that keeps its tallest angle inside the window (its tall part is in the middle, clear of the top row's two ends); it is the size it always was, a little smaller at the same window sizes as before. */
+:root{--w:calc(100vw - 16px)}
+@media (min-width:415px) and (max-width:736px){:root{--w:calc(76vw - 16px)}}
+@media (min-width:801px) and (max-width:1366px) and (max-height:768px){:root{--w:calc(76vw - 16px)}}
+
+/* ---- the hint: a capsule floating under the car, until the car is first touched. It sits just below the lowest the car reaches at
+   any angle, or 32px above the window's bottom edge where that would fall outside. It comes and goes as the fog page's bar does:
+   very slightly small, on that page's curves. ---- */
+body{position:relative}
+.hint{position:absolute;left:50%;top:min(calc(50vh + var(--w)*.2865 + 16px),calc(100vh - 76px));top:min(calc(50svh + var(--w)*.2865 + 16px),calc(100svh - 76px));margin:0;height:36px;box-sizing:border-box;padding:0 18px;display:flex;align-items:center;white-space:nowrap;border-radius:999px;background:rgba(0,0,0,.06);color:rgba(0,0,0,.56);font-size:14px;line-height:1.3;letter-spacing:-.01em;pointer-events:none;-webkit-user-select:none;user-select:none;
+  translate:-50% 0;opacity:0;scale:.98;transition:opacity .285s cubic-bezier(.4,0,.8,.7) .02s,scale .38s cubic-bezier(.4,0,.6,1)}
+.hint.in{opacity:1;scale:1;transition:opacity .36s cubic-bezier(.3,0,.3,1),scale .5s cubic-bezier(.2,.8,.2,1)}
+.hint.gone{opacity:0;scale:.98;transition:opacity .285s cubic-bezier(.4,0,.8,.7) .02s,scale .38s cubic-bezier(.4,0,.6,1)}
+
+/* ---- footer: zaneliu.com's ---- */
+footer{margin-top:54px;padding:0 140px;background:#f2f2f2;color:var(--quiet);font-size:11.7px;line-height:16.38px;letter-spacing:-.351px;overflow:hidden}
+footer a{color:var(--quiet)}
+.f-zl{margin:calc(24.5px + 1.25%) 0 0;text-align:center;font-size:15.6px;line-height:24.96px;font-weight:700;letter-spacing:2.123px}
+.f-nav{margin:calc(1.1px + 2.19%) 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:0 24px}
+.f-line{margin:calc(67.3px + 2.03%) 0 0}
+.f-line em{font-family:var(--serif);font-style:italic}
+.f-copy{margin:.6px 0 0;padding-bottom:calc(48.7px - 1.87%);line-height:32.12px;font-weight:100;letter-spacing:-.0176px}
+@media (hover:hover){footer a:hover{color:#000}}
+.f-nav i{font-style:normal;transition:color .28s ease-out}
+@media (max-width:1100px){footer{padding:0 35px}}
+@media (max-width:800px){footer{margin-top:0;padding:0 40px;background:none}
+  .f-zl{margin-top:calc(42.6px + 1.1%)}.f-nav{margin-top:calc(4.6px + 1.1%)}.f-line{margin-top:calc(71.2px + 1.1%)}.f-copy{padding-bottom:calc(72.2px - 3.3%)}}
+@media (prefers-reduced-motion:reduce){.hint,.hint.in,.hint.gone{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <a class="return" href="https://www.zaneliu.com/benzmotorwagen"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1l-10 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Return</a>
+    <a class="mark" href="https://www.zaneliu.com/" aria-label="Zane Liu"></a>
+  </div>
+  <div class="stage" id="stage" tabindex="0" role="img" aria-label="The Benz Patent-Motorwagen. Drag, or use the arrow keys, to turn it through 360 degrees.">
+    <div class="box" id="car"><noscript><img class="on" src="f/l/71.webp" alt="The Benz Patent-Motorwagen"></noscript></div>
+  </div>
+</main>
+<p class="hint" id="hint">Click or tap to rotate</p>
+<footer>
+  <p class="f-zl"><a id="zl" href="https://www.zaneliu.com/welcome">ZL</a></p>
+  <p class="f-nav"><a href="https://www.zaneliu.com/work">Work</a><a href="https://www.zaneliu.com/about">About</a><a href="https://www.zaneliu.com/timeline">Timeline</a><a href="https://www.zaneliu.com/archive">Archive</a><a id="hello" href="https://www.zaneliu.com/contact">Say <i>H</i><i>e</i><i>l</i><i>l</i><i>o</i></a></p>
+  <p class="f-line">For the infinite wonders of the universe, <a href="https://stevejobsarchive.com/exhibits/stay-hungry-stay-foolish"><em>be curious</em></a><em>.</em></p>
+  <p class="f-copy">Copyright © <span id="year">2026</span> Zane Liu.</p>
+</footer>
+<script>
+(function () {
+  'use strict';
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // The car is 360 pictures, one for each degree, each kept in four sizes (see work/encode.py). What is shown is never less than today's
+  // page showed: every angle, at the size this screen needs. What makes it quick is the order things arrive in:
+  //   1. the first picture, at once (a tiny copy of it is in this file, so the car is on screen before anything has been fetched);
+  //   2. the opening turn's pictures, in the order it shows them;
+  //   3. every angle in the small size, a spread of angles first and then the ones between, so the car can be turned at once;
+  //   4. every angle in this screen's working size, nearest to where the car is looking first.
+  // An angle is drawn in the best size that has arrived for it, and the angle the car is coming to rest at is fetched ahead of
+  // everything else, so it is sharp by the time the car stops.
+  var N = 360, BOXW = 0.84375;                      // the share of the stage's width the pictures' box takes
+  var SIZES = [["s",675],["m",972],["l",1296],["x",1620]];                           // [folder, picture width], smallest first
+  var START = 134, REST = 70;                      // the opening turn: from the side view, 64 degrees back to the resting view
+  var OPEN = [134,134,134,134,133,133,133,132,131,130,130,128,127,126,124,122,120,118,116,114,112,109,106,104,101,98,96,93,91,88,86,84,82,80,79,77,76,75,74,73,72,71,71,70,70,70];                           // that turn, sixtieth of a second by sixtieth: it eases away, turns, and eases to rest
+  var HEAD = 46, TAIL = 46;            // its slow start and slow end, where detail shows: those pictures come at the working size
+  var stage = document.getElementById('stage'), box = document.getElementById('car'), hint = document.getElementById('hint');
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var pic = function (pos) { return ((Math.round(pos) % N) + N) % N + 1; };      // which picture (1 to 360) a position shows
+  var around = function (n, d) { return ((n - 1 + d) % N + N) % N + 1; };
+  var cur = still ? REST : START, end = cur, t0 = performance.now();
+
+  // ---- which sizes this screen needs ----
+  var work = 0, rest = 0;                          // indexes into SIZES: the size shown while turning, and the size shown at rest
+  function size() {
+    var need = stage.getBoundingClientRect().width * (window.devicePixelRatio || 1) * BOXW * 0.94, i = 0; while (i < SIZES.length - 1 && SIZES[i][1] < need) i++;
+    rest = i; work = Math.min(i, SIZES.length - 2);                               // the largest size is kept for the resting angle
+  }
+
+  // ---- pictures ----
+  var pics = [], on = null, keep = [];
+  function have(n, k) { var p = pics[n]; return p && p[k] && p[k].ok ? p[k] : null; }
+  function best(n, resting) {
+    var im = (resting && have(n, rest)) || have(n, work); if (im) return im;
+    for (var k = SIZES.length - 1; k >= 0; k--) if ((im = have(n, k))) return im;
+    return null;
+  }
+  function nearest(n) { if (best(n)) return n; for (var d = 1; d <= N / 2; d++) { if (best(around(n, d))) return around(n, d); if (best(around(n, -d))) return around(n, -d); } return 0; }
+  function draw() {
+    var n = nearest(pic(cur)); if (!n) return;
+    var im = best(n, cur === end); if (im === on) return;
+    im.className = 'on'; if (on) on.className = ''; on = im;
+  }
+  function drop(n, k) { var im = pics[n] && pics[n][k]; if (!im || im === on) return; delete pics[n][k]; if (im.parentNode) box.removeChild(im); }
+
+  // ---- fetching, a few at a time ----
+  var first = [], spread = [], asked = {}, busy = 0, LANES = 8, sweep = 0;
+  function ask(list, n, k, front) { var id = n + '/' + k; if (asked[id]) return; asked[id] = 1; list[front ? 'unshift' : 'push']([n, k, list === first]); }
+  function hurry(n, k) {                                                         // to the head of the queue, wherever it was waiting
+    for (var i = 0; i < spread.length; i++) if (spread[i][0] === n && spread[i][1] === k) { spread.splice(i, 1); delete asked[n + '/' + k]; break; }
+    ask(first, n, k, true);
+  }
+  function next() {
+    if (first.length) return first.shift();
+    if (opening) return null;                                                     // nothing competes with the opening turn while it plays
+    while (spread.length) { var j = spread.shift(); if (!have(j[0], work)) return j; }      // no small copy of an angle that is already in at full size
+    for (; sweep <= N / 2; sweep++) {                                             // the working size, outward from where the car is headed
+      var c = pic(end), a = around(c, sweep), b = around(c, -sweep);
+      if (!asked[a + '/' + work]) { asked[a + '/' + work] = 1; return [a, work]; }
+      if (!asked[b + '/' + work]) { asked[b + '/' + work] = 1; return [b, work]; }
+    }
+    return null;
+  }
+  function pump() {
+    var job;
+    while (busy < LANES && (job = next())) (function (n, k, soon) {
+      busy++; var im = new Image(); im.decoding = 'sync'; im.alt = ''; im.draggable = false; im.k = k; (pics[n] || (pics[n] = {}))[k] = im;
+      var done = function (ok) {
+        im.ok = ok; busy--; if (ok) box.appendChild(im);
+        if (im.ok && k === SIZES.length - 1 && k !== work) { keep.push(n); if (keep.length > 6) drop(keep.shift(), k); }
+        draw();
+        if (im.ok && k === work && k > 0) drop(n, 0);                             // the small copy has done its job
+        draw(); pump();
+      };
+      // pictures wanted at once (the opening turn's, the angle the car is landing on) are also unpacked ahead of being drawn, so that
+      // showing them never holds up a frame
+      im.onload = function () { if (soon && im.decode) im.decode().then(function () { done(true); }, function () { done(true); }); else done(true); };
+      im.onerror = function () { done(false); };
+      im.src = 'f/' + SIZES[k][0] + '/' + n + '.webp';
+    })(job[0], job[1], job[2]);
+  }
+  // the angle the car is coming to rest at goes to the head of the queue, in the size it will be shown at
+  var landed = 0;
+  function land() {
+    var n = pic(end); if (!started || n === landed || Math.abs(end - cur) > 24) return; landed = n;
+    if (rest !== work) ask(first, n, rest, true); ask(first, n, work, true); sweep = 0; pump();
+  }
+
+  // ---- turning. Under the hand the car follows the hand exactly, with nothing in between. Let go while it is moving, it carries on
+  // at the speed it had and slows steadily to rest, as a scrolled page does. (The old page chased the hand at a tenth of the way per
+  // step, which lagged, and moved in whole pictures, so it stopped dead.) ----
+  var ticking = false, last = 0, acc = 0;
+  var follow = 0.16;                               // the share of the way left that is covered each sixtieth of a second: 0.16 for the arrow keys, 0.05 for a car let go while moving
+  var COAST = 320, DECEL = 0.0005, vel = 0, coast = false;
+  // A car let go while moving loses speed in proportion to its speed while it is fast (to a third every 320 ms) and at a steady 500
+  // degrees a second each second once it is slow, so it stops in a finite time. With one picture a degree, a stop that creeps (speed
+  // falling in proportion all the way down) shows its last pictures a third of a second apart, which reads as stutter.
+  function step() {
+    if (coast) {
+      var s = vel < 0 ? -1 : 1, sp = Math.abs(vel), dec = Math.max(sp / COAST, DECEL) * (1000 / 60);
+      if (sp > dec) { vel = s * (sp - dec); cur += vel * (1000 / 60); return true; }
+      coast = false; cur = end = Math.round(cur); return true;       // it stops where its own slowing leaves it (the picture on screen is already this one)
+    }
+    if (cur === end) return false; cur += (end - cur) * follow; if (Math.abs(end - cur) < 0.04) cur = end; return true; }
+  function tick(t) {
+    acc += Math.min(100, t - last); last = t;
+    var moved = false; while (acc >= 1000 / 60) { acc -= 1000 / 60; if (step()) moved = true; }
+    land(); if (moved || cur === end) draw();
+    if (cur !== end || coast) requestAnimationFrame(tick); else ticking = false;
+  }
+  function run() { if (!ticking && (cur !== end || coast)) { ticking = true; last = performance.now(); acc = 1000 / 60; requestAnimationFrame(tick); } }
+
+  // ---- the opening turn ----
+  // It starts as soon as its first few pictures are in and the rest are arriving fast enough to stay ahead of it (a fraction of a
+  // second on a fast connection; 4 s at most), and its pictures arrive in the order it shows them. It gathers speed over 0.45 s and then is let go and comes to rest exactly as a flung car does, about 0.8 s in all (see tools/build.py for why not an eased curve). Where it passes more than two pictures a step they come small; the rest come at the working size. If a picture it needs has not come, it waits
+  // for it where it is (a wait at the slow start is not seen) and does not skip; after 1.5 s of waiting in all it goes on regardless.
+  var started = still, opening = !still, oi = 0, olast = 0, oacc = 0, waited = 0, slow = false;
+  function open(t) {
+    if (!opening) return;
+    if (!olast) {                                                                // not yet turning: begin once the rest can be counted on to arrive ahead of the turn
+      var got = 0, seen = {}, all = 0, el = performance.now() - t0;
+      for (var i = 0; i < OPEN.length; i++) { var n = pic(OPEN[i]); if (seen[n]) continue; seen[n] = 1; all++; if (best(n)) got++; }
+      for (i = 0; i < 16; i++) if (!best(pic(OPEN[i]))) got = -1e9;
+      if (!slow && el >= 1200 && got < all * 0.4) {                               // a slow connection: the pictures still missing are sent small, in the order the turn shows them
+        slow = true; for (i = OPEN.length - 1; i >= 0; i--) if (!best(pic(OPEN[i]))) hurry(pic(OPEN[i]), 0); pump();
+      }
+      if (got + got / el * 800 < all && el < 4000) return requestAnimationFrame(open);
+      started = true; olast = t;
+    }
+    var dt = Math.min(100, t - olast); olast = t; oacc += dt;
+    while (oacc >= 1000 / 60 && oi < OPEN.length) {
+      if (!best(pic(OPEN[oi])) && waited < 1500) { waited += dt; oacc = 0; break; }
+      oacc -= 1000 / 60; cur = OPEN[oi++];
+    }
+    end = REST; draw();
+    if (oi < OPEN.length) requestAnimationFrame(open); else { cur = end = REST; opening = false; draw(); land(); pump(); hint.classList.add('in'); }
+  }
+
+  // ---- hand and keys ----
+  var held = false, sx = 0, pid = null, trail = [];
+  var TURN = 1;                                    // a drag across the whole stage is one turn
+  function touched() { hint.classList.add('gone'); started = true; if (opening) { opening = false; end = cur; pump(); } }
+  stage.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    held = true; pid = e.pointerId; sx = e.clientX; stage.classList.add('held'); touched(); coast = false; end = cur; trail = [[performance.now(), cur]];
+    try { stage.setPointerCapture(pid); } catch (x) {}
+  });
+  stage.addEventListener('pointermove', function (e) {
+    if (!held || e.pointerId !== pid) return;
+    cur += N * TURN * (e.clientX - sx) / stage.clientWidth; end = cur; sx = e.clientX;
+    var now = performance.now(); trail.push([now, cur]); while (trail.length > 2 && now - trail[0][0] > 90) trail.shift();
+    draw(); land();
+  });
+  function up(e) {
+    if (e.pointerId !== pid) return; held = false; stage.classList.remove('held');
+    var now = performance.now(), a = trail[0], z = trail[trail.length - 1], v = 0;                 // degrees a millisecond, over the last 90 ms of the hand
+    if (trail.length > 1 && now - z[0] < 60 && z[0] > a[0]) v = (z[1] - a[1]) / (z[0] - a[0]);       // a hand that stopped before letting go leaves the car where it is
+    v = Math.max(-1.2, Math.min(1.2, v));
+    var sp = Math.abs(v), vc = DECEL * COAST, far = sp > vc ? (sp - vc) * COAST + vc * vc / (2 * DECEL) : sp * sp / (2 * DECEL);
+    vel = v; coast = far >= 1; end = Math.round(cur + (v < 0 ? -1 : 1) * far); if (!coast) { end = cur = Math.round(cur); draw(); land(); } run();     // where that speed, slowing so, comes to rest
+  }
+  stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+  stage.addEventListener('keydown', function (e) {
+    var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+    e.preventDefault(); touched(); coast = false; follow = 0.16; end = Math.round(end) + d * (e.shiftKey ? 30 : 8); run();
+  });
+  addEventListener('scroll', function () { if ((window.scrollY || 0) > 60) hint.classList.add('gone'); }, { passive: true });      // on the way to the footer the hint is in the way
+  stage.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  stage.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  // ---- footer, as on zaneliu.com: ZL takes a colour from the site's set, a different one each time; Hello takes its rainbow ----
+  (function () {
+    var COLORS = ['rgba(246,147,73,0.64)', 'rgba(231,107,125,0.64)', 'rgba(205,155,255,0.64)', 'rgba(65,85,255,0.64)', 'rgba(125,193,111,0.64)', 'rgba(71,116,230,0.64)', 'rgba(255,79,0,0.64)', 'rgba(0,0,0,1)'];
+    var zl = document.getElementById('zl'), bag = [], lastC = null;
+    function next() {
+      if (!bag.length) { bag = COLORS.slice(); for (var i = bag.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = bag[i]; bag[i] = bag[j]; bag[j] = x; } if (bag.length > 1 && bag[bag.length - 1] === lastC) { bag.push(bag.shift()); } }
+      return (lastC = bag.pop());
+    }
+    var zon = function () { zl.style.color = next(); }, zoff = function () { zl.style.color = ''; };
+    zl.addEventListener('pointerenter', zon); zl.addEventListener('focusin', zon); zl.addEventListener('pointerleave', zoff); zl.addEventListener('focusout', zoff);
+    var hello = document.getElementById('hello'), letters = hello.querySelectorAll('i'), RAINBOW = ['#539D44', '#E2670B', '#E56073', '#B265FF', '#4774E6'], tap = false;
+    var on = function () { for (var i = 0; i < letters.length; i++) letters[i].style.color = RAINBOW[i % RAINBOW.length]; }, off = function () { for (var i = 0; i < letters.length; i++) letters[i].style.color = ''; };
+    hello.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') on(); });
+    hello.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') off(); });
+    hello.addEventListener('focusin', function () { try { if (hello.matches(':focus-visible')) on(); } catch (x) {} });
+    hello.addEventListener('focusout', off);
+    hello.addEventListener('pointerdown', function (e) { tap = e.pointerType === 'touch'; });
+    hello.addEventListener('pointercancel', function () { tap = false; });
+    hello.addEventListener('click', function (e) { if (!tap) return; tap = false; e.preventDefault(); on(); setTimeout(function () { location.href = hello.href; }, 450); });   // a tap shows the rainbow for a moment, then opens the link
+    addEventListener('pageshow', function () { off(); zoff(); });
+  })();
+
+  // ---- go ----
+  size();
+  ask(first, pic(cur), 0); ask(first, pic(cur), work);
+  if (!still) OPEN.forEach(function (pos, i) { ask(first, pic(pos), i && Math.abs(pos - OPEN[i - 1]) > 3 ? 0 : work); if (i === 11 && rest !== work) ask(first, pic(REST), rest); });   // the picture it comes to rest on is fetched early in its resting size, so nothing sharpens after it stops
+  if (rest !== work) ask(first, pic(REST), rest);
+  [24, 12, 6, 3, 1].forEach(function (s) { for (var k = 0; k < N; k += s) ask(spread, around(pic(REST), k), 0); });
+  pump();
+  if (!still) requestAnimationFrame(open); else hint.classList.add('in');
+  if ('ResizeObserver' in window) new ResizeObserver(function () { var w = work; size(); if (work !== w) sweep = 0; draw(); landed = 0; land(); pump(); }).observe(stage);
+})();
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" media="print" onload="this.media='all'">
+</body>
+</html>
