@@ -50,6 +50,10 @@ main{margin:8px 8px 0;min-height:calc(100vh - 8px);min-height:calc(100lvh - 8px)
    at any angle), so the subject is as large as an upright screen allows. */
 @supports (width:min(1px,1lvh)){@media (max-width:736px) and (orientation:portrait){:root{--w:min(112vw,calc((100lvh - 96px)/.543))}}}
 html,body{overflow-x:hidden;overflow-x:clip}
+/* An upright phone: a finger on the picture only turns it, and never scrolls the page, whichever way it moves (it used to scroll whenever
+   the drag began a little up or down, which a thumb's arc usually does). The page is scrolled from the empty space above and below the
+   picture. A phone on its side keeps the old way, since there the picture fills the screen and there would be nowhere left to scroll from. */
+@media (orientation:portrait) and (pointer:coarse){.stage{touch-action:none}}
 
 /* ---- the hint: a capsule floating under the car, until the car is first touched. It sits just below the lowest the car reaches at
    any angle, or 32px above the window's bottom edge where that would fall outside. It comes and goes as the fog page's bar does:
